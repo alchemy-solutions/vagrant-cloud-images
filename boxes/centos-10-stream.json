@@ -1,0 +1,25 @@
+{
+    "description": "CentOS Stream 10 Cloud Image",
+    "name": "cloud-image/centos-10-stream",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "9f79fc7de6ed18536e36bfec3ecd9a5246b3eaa794e923bc7501340d7c4b4c32",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-10-stream-20261130.0.0/centos-10-stream-20261130.0.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "8a83efc69c86bedbd6661dbe7f903900d6f3d8537942dd8a216bdbbef844b1a0",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-10-stream-20261130.0.0/centos-10-stream-20261130.0.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20261130.0.0"
+        }
+    ]
+}

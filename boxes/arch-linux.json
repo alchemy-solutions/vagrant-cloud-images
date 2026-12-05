@@ -1,0 +1,32 @@
+{
+    "description": "Arch Linux Cloud Image",
+    "name": "cloud-image/arch-linux",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "73c7b0e41c50ea701895510eb2af1ab53889d77e656d531d69900e9398afad9f",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20261201.633489.0/arch-linux-20261201.633489.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "51dd02bc1da86c9fdb7c7b5c00b2d8eac02d37833b1ced6629c7a8e1441fdd03",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20261201.633489.0/arch-linux-20261201.633489.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "56e54527a791270300688a7a3d9610746b59b505c9f3a2bf705a9bbba025258d",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20261201.633489.0/arch-linux-20261201.633489.0-amd64-virtualbox.box"
+                }
+            ],
+            "version": "20261201.633489.0"
+        }
+    ]
+}

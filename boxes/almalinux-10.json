@@ -1,0 +1,25 @@
+{
+    "description": "AlmaLinux 10 Cloud Image",
+    "name": "cloud-image/almalinux-10",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "73f328f960df8c932a11c4766b1c9b1184afe3e297bc941d1992d241ce526a65",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261116.0/almalinux-10-10.3.20261116.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "cde8b3eb05c4b4980f3aaee1f5e9761f18bdfe7dcb9e8d6ee4d53f6f390d8581",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261116.0/almalinux-10-10.3.20261116.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "10.3.20261116.0"
+        }
+    ]
+}

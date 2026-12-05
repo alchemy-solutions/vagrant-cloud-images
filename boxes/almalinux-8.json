@@ -1,0 +1,25 @@
+{
+    "description": "AlmaLinux 8 Cloud Image",
+    "name": "cloud-image/almalinux-8",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "66cb5fa7442286d6c762545a6f1c85a5072fbc8e02e06703e077fa745e7c22e7",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-8-8.10.20261123/almalinux-8-8.10.20261123-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "6bb81f7c2c1b8543f11177809fb316beab9b060528286160cbf2ed34c8e74e9b",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-8-8.10.20261123/almalinux-8-8.10.20261123-arm64-virtualbox.box"
+                }
+            ],
+            "version": "8.10.20261123"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "description": "Rocky Linux 9 (Blue Onyx) Cloud Image",
+    "name": "cloud-image/rocky-9",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "b7aa1d104a37b013aab2b4ea85b0dd63caf55179e482ecee7b0738d24cb624a9",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "a5ba43a97cca183d24ee9401d14a409bda277d1f63f7b4ceb0670f80f921b0a6",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "9.9.20261112.0"
+        }
+    ]
+}
