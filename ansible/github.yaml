@@ -1,0 +1,56 @@
+---
+# Ensure a GitHub Release exists for the current box version tag.
+# Requires: gh CLI + GITHUB_TOKEN/GH_TOKEN (or gh auth).
+
+- name: Require GitHub token for publish
+  when: upload|bool
+  ansible.builtin.assert:
+    that:
+    - github_token is not none
+    - github_token|string|length > 0
+    quiet: true
+    fail_msg: "GITHUB_TOKEN (or GH_TOKEN) is required when publish_backend=github"
+
+- name: Check GitHub Release {{ github_release_tag }}
+  when: upload|bool
+  ansible.builtin.command:
+    argv:
+    - gh
+    - release
+    - view
+    - "{{ github_release_tag }}"
+    - --repo
+    - "{{ github_repository }}"
+  environment:
+    GH_TOKEN: "{{ github_token | default('', true) }}"
+    GITHUB_TOKEN: "{{ github_token | default('', true) }}"
+  register: github_release_view
+  changed_when: false
+  failed_when: false
+
+- name: Create GitHub Release {{ github_release_tag }}
+  when:
+  - upload|bool
+  - github_release_view.rc != 0
+  ansible.builtin.command:
+    argv:
+    - gh
+    - release
+    - create
+    - "{{ github_release_tag }}"
+    - --repo
+    - "{{ github_repository }}"
+    - --title
+    - "{{ vagrant_box_name }} {{ vagrant_box_version }}"
+    - --notes
+    - |
+      Vagrant box `{{ box_catalog_name }}` version `{{ vagrant_box_version }}`.
+
+      Catalog metadata: {{ box_metadata_url }}
+
+      Built from public cloud images with minimal cloud-init injection for Vagrant.
+    - --latest=false
+  environment:
+    GH_TOKEN: "{{ github_token | default('', true) }}"
+    GITHUB_TOKEN: "{{ github_token | default('', true) }}"
+  register: github_release_create

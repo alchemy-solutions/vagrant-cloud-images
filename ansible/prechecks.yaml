@@ -1,16 +1,12 @@
 ---
-# FIXME: on GitHub actions 'type' does not work 
+# FIXME: on GitHub actions 'type' does not work
 #- command: type -p {{ item }}
 - ansible.builtin.command: |
     {{ item }} --help
   changed_when: false
   failed_when: false
   register: command_check
-  loop:
-  - hcp
-  - qemu-img
-  - unxz
-  - "{{ guestfs }}"
+  loop: "{{ ['qemu-img', 'unxz', guestfs] + (['gh'] if publish_backend == 'github' and upload|bool else []) + (['hcp'] if publish_backend == 'hcp' and upload|bool else []) }}"
 
 - ansible.builtin.assert:
     that:
@@ -20,3 +16,12 @@
   loop: "{{ command_check.results }}"
   loop_control:
     loop_var: cmd
+
+- name: Require GITHUB_TOKEN when publishing to GitHub Releases
+  when:
+  - publish_backend == 'github'
+  - upload|bool
+  ansible.builtin.assert:
+    that:
+    - (lookup('env', 'GITHUB_TOKEN') | length > 0) or (lookup('env', 'GH_TOKEN') | length > 0)
+    fail_msg: "Set GITHUB_TOKEN or GH_TOKEN to publish boxes to GitHub Releases."
