@@ -1,6 +1,7 @@
 ---
-- name: Ensure GitHub Release exists
-  ansible.builtin.include_tasks: "{{ playbook_dir }}/github.yaml"
+- name: Check for already built {{ vagrant_box_file }}
+  ansible.builtin.set_fact:
+    vagrant_box_exists: "{{ lookup('first_found', files=[vagrant_box_path], errors='ignore') != None }}"
 
 - name: List assets on GitHub Release {{ github_release_tag }}
   when: upload|bool
@@ -31,10 +32,6 @@
   - vagrant_box_file in (github_release_assets.stdout_lines | default([]))
   ansible.builtin.meta: end_role
 
-- name: Check for already built {{ vagrant_box_file }}
-  ansible.builtin.set_fact:
-    vagrant_box_exists: "{{ lookup('first_found', files=[vagrant_box_path], errors='ignore') != None }}"
-
 - name: Build {{ vagrant_box_file }}
   when: not vagrant_box_exists
   ansible.builtin.include_tasks: box.yaml
@@ -46,10 +43,18 @@
     checksum_algorithm: sha256
   register: vagrant_box
 
+- name: Skip when box was not built
+  when: not vagrant_box.stat.exists | default(false)
+  ansible.builtin.meta: end_role
+
 - name: Debug Vagrant Box stats
   ansible.builtin.debug:
     var: vagrant_box
   when: verbose|bool
+
+- name: Ensure GitHub Release exists
+  when: upload|bool
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/github.yaml"
 
 - name: Upload Vagrant Box {{ vagrant_box_file }} to GitHub Release
   when: upload|bool
@@ -150,8 +155,8 @@
       Asset URL: {{ github_asset_url }}
       Catalog URL: {{ box_metadata_url }}
 
-- name: Cleanup build directory
+- name: Cleanup built box archive
   when: not preserve|bool
   ansible.builtin.file:
-    path: "{{ build_path }}/{{ vagrant_box_path }}"
+    path: "{{ vagrant_box_path }}"
     state: absent
