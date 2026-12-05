@@ -4,10 +4,13 @@
     vagrant_box_name: "{{ distro.code }}-{{ release.code|default(release.version) }}"
 
 - name: Refresh VAGRANT_CLOUD_TOKEN
+  when: publish_backend == 'hcp'
   include_tasks: hcp.yaml
 
 - name: Create Vagrant Box Registry for {{ vagrant_box_name }}
-  when: create|bool
+  when:
+  - create|bool
+  - publish_backend == 'hcp'
   uri:
     url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/boxes"
     method: POST

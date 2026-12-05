@@ -1,0 +1,53 @@
+{
+    "description": "Ubuntu 18.04 LTS (Bionic Beaver) Cloud Image",
+    "name": "cloud-image/ubuntu-18.04",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "c539737b811d719776f6237c61aab1aa041046711d625750e598dee722f5397b",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "3b6bb2178f56a8421d3b065b9a5eb95a2e91908dc6e9423283ec1e3de4898874",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "642d26205686a7357033b16cefa1bc35e6d2d8b2b05e8f591f7c330844efbad1",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "1fcb12ced8802ac2fc0f0da22f9348354f434ffa8541cd995ea0877c762b014a",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "dbd824b6bb0dbbb23665f559a5d98b7f703e29a949f8fbd3200671816e43328f",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "4fabc8c69df0642244c8432a2eff2d4b4659c1dd1ced66a0db6465e6ba060827",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-18.04-20230607.0.0/ubuntu-18.04-20230607.0.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20230607.0.0"
+        }
+    ]
+}

@@ -1,0 +1,162 @@
+---
+- name: Check for already built {{ vagrant_box_file }}
+  ansible.builtin.set_fact:
+    vagrant_box_exists: "{{ lookup('first_found', files=[vagrant_box_path], errors='ignore') != None }}"
+
+- name: List assets on GitHub Release {{ github_release_tag }}
+  when: upload|bool
+  ansible.builtin.command:
+    argv:
+    - gh
+    - release
+    - view
+    - "{{ github_release_tag }}"
+    - --repo
+    - "{{ github_repository }}"
+    - --json
+    - assets
+    - --jq
+    - ".assets[].name"
+  environment:
+    GH_TOKEN: "{{ github_token | default('', true) }}"
+    GITHUB_TOKEN: "{{ github_token | default('', true) }}"
+  register: github_release_assets
+  changed_when: false
+  failed_when: false
+
+- name: Check if GitHub Release asset is already present
+  when:
+  - upload|bool
+  - not overwrite|bool
+  - github_release_assets.rc == 0
+  - vagrant_box_file in (github_release_assets.stdout_lines | default([]))
+  ansible.builtin.meta: end_role
+
+- name: Build {{ vagrant_box_file }}
+  when: not vagrant_box_exists
+  ansible.builtin.include_tasks: box.yaml
+
+- name: Read Vagrant Box stats
+  ansible.builtin.stat:
+    path: "{{ vagrant_box_path }}"
+    get_checksum: true
+    checksum_algorithm: sha256
+  register: vagrant_box
+
+- name: Skip when box was not built
+  when: not vagrant_box.stat.exists | default(false)
+  ansible.builtin.meta: end_role
+
+- name: Debug Vagrant Box stats
+  ansible.builtin.debug:
+    var: vagrant_box
+  when: verbose|bool
+
+- name: Ensure GitHub Release exists
+  when: upload|bool
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/github.yaml"
+
+- name: Upload Vagrant Box {{ vagrant_box_file }} to GitHub Release
+  when: upload|bool
+  ansible.builtin.command:
+    argv: "{{ ['gh', 'release', 'upload', github_release_tag, vagrant_box_path, '--repo', github_repository] + (['--clobber'] if overwrite|bool else []) }}"
+  environment:
+    GH_TOKEN: "{{ github_token | default('', true) }}"
+    GITHUB_TOKEN: "{{ github_token | default('', true) }}"
+  register: github_upload_box
+  retries: 3
+  delay: 5
+  until: github_upload_box.rc == 0
+
+- name: Ensure box metadata directory exists
+  when: upload|bool
+  ansible.builtin.file:
+    path: "{{ box_metadata_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Load existing box catalog metadata
+  when: upload|bool
+  ansible.builtin.slurp:
+    src: "{{ box_metadata_path }}"
+  register: box_catalog_slurp
+  failed_when: false
+
+- name: Merge provider into box catalog metadata
+  when: upload|bool
+  ansible.builtin.set_fact:
+    box_catalog: >-
+      {{
+        (box_catalog_slurp.content | b64decode if box_catalog_slurp.content is defined else '{}')
+        | merge_box_catalog(
+            box_catalog_name,
+            release.description ~ ' Cloud Image',
+            vagrant_box_version,
+            {
+              'name': provider,
+              'url': github_asset_url,
+              'checksum_type': 'sha256',
+              'checksum': vagrant_box.stat.checksum,
+              'architecture': arch.name
+            }
+          )
+      }}
+
+- name: Write box catalog metadata {{ box_metadata_path }}
+  when: upload|bool
+  ansible.builtin.copy:
+    dest: "{{ box_metadata_path }}"
+    content: "{{ box_catalog | to_nice_json }}\n"
+    mode: "0644"
+
+- name: New Vagrant Box for {{ release.description }} uploaded
+  when:
+  - upload|bool
+  - mail_username is defined
+  - mail_password is defined
+  - mail_from is defined
+  - mail_to is defined
+  - smtp_server is defined
+  - smtp_port is defined
+  community.general.mail:
+    host: "{{ smtp_server }}"
+    port: "{{ smtp_port|int }}"
+    username: "{{ mail_username }}"
+    password: "{{ mail_password }}"
+    from: "{{ mail_from }}"
+    to: "{{ mail_to }}"
+    subject: "A new Vagrant Box for {{ release.description }} has been uploaded"
+    body: |-
+      Distro: {{ distro.name }}
+      Release: {{ release.name }}
+      Provider: {{ provider }}
+      Architecture: {{ arch.name }}
+      Cloud image: {{ cloud_image_file_name }}
+      Cloud version: {{ cloud_image_version_pattern }}
+      Vagrant Box file: {{ vagrant_box_file }}
+      Vagrant Box version: {{ vagrant_box_version }}
+      GitHub Release: {{ github_release_tag }}
+      Asset URL: {{ github_asset_url }}
+      Catalog URL: {{ box_metadata_url }}
+
+- name: New Vagrant Box for {{ release.description }} uploaded summary
+  ansible.builtin.debug:
+    msg: |-
+      Distro: {{ distro.name }}
+      Release: {{ release.name }}
+      Provider: {{ provider }}
+      Architecture: {{ arch.name }}
+      Cloud image: {{ cloud_image_file_name }}
+      Cloud version: {{ cloud_image_version_pattern }}
+      Vagrant Box file: {{ vagrant_box_file }}
+      Vagrant Box version: {{ vagrant_box_version }}
+      Publish backend: {{ publish_backend }}
+      GitHub Release: {{ github_release_tag }}
+      Asset URL: {{ github_asset_url }}
+      Catalog URL: {{ box_metadata_url }}
+
+- name: Cleanup built box archive
+  when: not preserve|bool
+  ansible.builtin.file:
+    path: "{{ vagrant_box_path }}"
+    state: absent

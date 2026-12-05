@@ -1,15 +1,18 @@
 # Build
 
 ## Overview
-This repository builds Vagrant Cloud images using the `build.sh` script. It supports filtering by distro, architecture, provider, and custom patch selection.
+This repository builds Vagrant boxes using the `build.sh` script and publishes them as **GitHub Release** assets (one Release per box version). It supports filtering by distro, architecture, provider, and custom patch selection.
 
 ## Prerequisites
-- Bash 5.0+
-- `qemu-img` and `libguestfs-tools` or `docekr` installed
-- `VAGRANT_CLOUD_TOKEN` environment variable set
+- Bash 5.0+
+- `qemu-img` and `libguestfs-tools` (or Docker/Podman for guestfs)
+- `gh` CLI when uploading (`publish_backend=github`, default)
+- `GITHUB_TOKEN` / `GH_TOKEN` with permission to create Releases and upload assets
+- Legacy only: `hcp` + `VAGRANT_CLOUD_TOKEN` when `-e publish_backend=hcp`
 
 ## Quick Start
 ```bash
+export GITHUB_TOKEN=...   # or gh auth login
 ./build.sh
 ```
 
@@ -26,14 +29,21 @@ Use `-e` to set a variable:
 | `filter_release`  | Release channel (`trusty`, `18.04`, ...) |
 | `filter_arch`     | Target architecture (`x86_64`, `arm64`) |
 | `filter_provider` | Provider to target (`virtualbox`, `qemu`, `libvirt`) |
-| `overwrite`       | Delete existing image before building (`true` / `false`) |
+| `overwrite`       | Replace existing Release asset (`true` / `false`) |
 | `preserve`        | Keep intermediate artifacts after build (`true` / `false`) |
-| `upload`          | Push the built image to Vagrant Cloud (`true` / `false`) |
+| `upload`          | Push the built image to GitHub Releases (`true` / `false`) |
+| `publish_backend` | `github` (default) or legacy `hcp` |
+
+## Publish layout
+- Release tag: `{box}-{version}` e.g. `almalinux-10-10.2.20260817.0`
+- Asset: `{box}-{version}-{arch}-{provider}.box`
+- Catalog: `boxes/{box}.json` (Vagrant `box_url` metadata)
 
 ## Troubleshooting
 - `guestfish: command not found` – install the required packages (`libguestfs-tools`).
-- `VAGRANT_CLOUD_TOKEN` not set – export it: `export VAGRANT_CLOUD_TOKEN=your_token`.
-- Image not uploading – check network connectivity and token scopes.
+- `GITHUB_TOKEN` not set – export a token or run `gh auth login`.
+- Image not uploading – check `gh` auth scopes (`repo` / Release write) and GitHub API rate limits.
+- Legacy HCP – `VAGRANT_CLOUD_TOKEN` / `hcp auth login` only when `publish_backend=hcp`.
 
 ## Contributing
 1. Fork the repository.

@@ -1,0 +1,25 @@
+{
+    "description": "AlmaLinux 9 Cloud Image",
+    "name": "cloud-image/almalinux-9",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "5abe8ed08b3882e34addc5268b67c6cf32b716d66078a5e29c5381b7290a2fbc",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "65a72b7464ce4aaff76ce7382038a0eca99cf4e412587b52ece05fb66afe6c89",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-arm64-virtualbox.box"
+                }
+            ],
+            "version": "9.9.20261130"
+        }
+    ]
+}

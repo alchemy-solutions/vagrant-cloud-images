@@ -1,0 +1,25 @@
+{
+    "description": "Rocky Linux 8 (Green Obsidian) Cloud Image",
+    "name": "cloud-image/rocky-8",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "cfbbde07371f63b373ff170ffc0644c054f8a6928368d754f866d44cec283808",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "f89aa6f6fa472f6c770560babb53b07b87a06fae9461047771f0a78e40c88851",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "8.10.20240528.0"
+        }
+    ]
+}

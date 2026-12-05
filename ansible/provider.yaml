@@ -36,10 +36,13 @@
     vagrant_box_version: "{{ cloud_image_version_pattern|semantic_version(major_version, minor_version, patch_version, build_version) }}"
 
 - name: Refresh VAGRANT_CLOUD_TOKEN
+  when: publish_backend == 'hcp'
   include_tasks: hcp.yaml
 
 - name: Create Vagrant Box Registry version {{ vagrant_box_version }}
-  when: create|bool
+  when:
+  - create|bool
+  - publish_backend == 'hcp'
   uri:
     url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/versions"
     method: POST
@@ -57,7 +60,9 @@
     name: "{{ provider }}"
 
 - name: Release Vagrant Box version {{ vagrant_box_version }}
-  when: create|bool
+  when:
+  - create|bool
+  - publish_backend == 'hcp'
   uri:
     url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/version/{{ vagrant_box_version }}/release"
     method: PUT

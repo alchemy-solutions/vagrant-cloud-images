@@ -1,0 +1,53 @@
+{
+    "description": "Alpine Linux v3.22 Cloud Image",
+    "name": "cloud-image/alpine-3.22",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "bd322322b4aed5a21e34bcf67002d288e888ad80a243acf9d2e3c25dd00c0d24",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "a4a2f207fe3c5585a1fc79643d3f5ba28013075a5fabaecac88bf7766ca31606",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "5a846b3e127820c5194cbe8bb3c6fde9cb12fbfb0d822c078b097fd132c76836",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "6ace544de49f50cb757eccc178645b07a5c04c13d1ce34c8c7d6b4edda7dd92e",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "f34092b0b4d06598f7cc077cc1e0f2b5872d7d9943e2090920e8185f6bea684a",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "3205e2b770b5a2ba1b08872ee9d2332be5d155bc1295eacc61c9abc55b73c40d",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.22-3.22.5-r0/alpine-3.22-3.22.5-r0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "3.22.5-r0"
+        }
+    ]
+}

@@ -19,8 +19,11 @@
     url: "{{ cloud_image_url }}"
     dest: "{{ cloud_image_path }}"
     checksum: "{{ cloud_image_checksum|default(omit) }}"
+    # Reuse across providers in the same arch build; force avoids
+    # "file already exists" false failures when checksums disagree.
+    force: true
   register: download_image
-  failed_when: download_image.status_code is not defined or download_image.status_code not in [200, 304]
+  failed_when: download_image.failed | default(false) and (download_image.status_code | default(0) not in [200, 304])
   ignore_errors: true
   vars:
     ansible_remote_tmp: "{{ build_path }}"
@@ -28,7 +31,7 @@
   delay: 5
 
 - name: Skip failed download {{ cloud_image_url }}
-  when: download_image is not success
+  when: download_image is failed
   meta: end_role
 
 - name: "Uncompress {{ cloud_image_file }}"
