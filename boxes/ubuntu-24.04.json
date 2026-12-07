@@ -1,0 +1,53 @@
+{
+    "description": "Ubuntu 24.04 LTS (Noble Numbat) Cloud Image",
+    "name": "cloud-image/ubuntu-24.04",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "6dc6300c69c9fcf1117d62648af1a10d3c5e5584c1980456d6a5adb2f66789c3",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "b53ec8f5eed68695ded509f2075bbe582bd1e49d8373b6f182fbf011d3e383e2",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "c0eb3f1f4fb082298d607398d0dd14d5833ef9c25e8500ab2bf31ffa9066561f",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "71fe254c281b73c2181e7d25691fd0ec613792ad11f4bcb6a888d22c4fff29ec",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "d533b9fdafb805e9c6b98f546f39cef693755267c9725df158cf0af074b53e19",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "367c20118b492f6f00ebbb1c3540a451942c340b01687467b566e0b8787f60ae",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-24.04-20261017.0.0/ubuntu-24.04-20261017.0.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20261017.0.0"
+        }
+    ]
+}

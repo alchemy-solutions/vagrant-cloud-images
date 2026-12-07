@@ -1,3 +1,5 @@
+import copy
+import json
 import re
 import urllib.request
 import urllib.parse
@@ -57,8 +59,54 @@ class FilterModule(object):
             'get_checksum': self.get_checksum,
             'get_links': self.get_links,
             'get_latest_version': self.get_latest_version,
-            'semantic_version': self.semantic_version
+            'semantic_version': self.semantic_version,
+            'merge_box_catalog': self.merge_box_catalog,
         }
+
+    def merge_box_catalog(self, catalog, box_name, description, version, provider_entry):
+        """Merge one provider/arch entry into a Vagrant box catalog dict."""
+        if catalog in (None, '', {}):
+            catalog = {}
+        elif isinstance(catalog, str):
+            try:
+                catalog = json.loads(catalog) if catalog.strip() else {}
+            except json.JSONDecodeError as e:
+                raise AnsibleFilterError(f"Invalid box catalog JSON: {e}")
+        elif not isinstance(catalog, dict):
+            raise AnsibleFilterError("Box catalog must be a dict or JSON string")
+
+        result = copy.deepcopy(catalog)
+        result['name'] = box_name
+        if description:
+            result['description'] = description
+        versions = result.setdefault('versions', [])
+
+        version_entry = next((v for v in versions if str(v.get('version')) == str(version)), None)
+        if version_entry is None:
+            version_entry = {'version': str(version), 'providers': []}
+            versions.insert(0, version_entry)
+
+        providers = version_entry.setdefault('providers', [])
+        match_keys = ('name', 'architecture')
+        existing = next(
+            (
+                p for p in providers
+                if all(str(p.get(k)) == str(provider_entry.get(k)) for k in match_keys)
+            ),
+            None,
+        )
+        if existing is not None:
+            existing.update(provider_entry)
+        else:
+            providers.append(dict(provider_entry))
+
+        # Newest versions first; keep provider list stable-ish by name then arch
+        versions.sort(key=lambda v: str(v.get('version', '')), reverse=True)
+        for v in versions:
+            v.get('providers', []).sort(
+                key=lambda p: (str(p.get('name', '')), str(p.get('architecture', '')))
+            )
+        return result
 
     def is_expired(self, str_date=None):
         if not str_date:

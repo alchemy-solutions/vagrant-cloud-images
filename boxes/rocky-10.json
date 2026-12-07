@@ -1,0 +1,25 @@
+{
+    "description": "Rocky Linux 10 (Red Quartz) Cloud Image",
+    "name": "cloud-image/rocky-10",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "100e56e807b70109b9e3d220f5bb89874252510ec863defa8697b56a558c674d",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "6f2ea239ea047409e3cce4878c635d94f5c0d3184551593d540135122bf6648d",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "10.3.20261112.0"
+        }
+    ]
+}

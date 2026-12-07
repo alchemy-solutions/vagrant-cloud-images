@@ -1,0 +1,25 @@
+{
+    "description": "Amazon Linux 2023 Cloud Image",
+    "name": "cloud-image/amazon-linux-2023",
+    "versions": [
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
+                    "checksum": "388648921c24a7a332182ea643945fb54c24a67ee11effe8ec383d90f3e8f549",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "00de1ca18b5e8c74fe69bf6052ff8ba575b0a78ee74cfb405da594e1a7feb264",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "12.20261204.0"
+        }
+    ]
+}
