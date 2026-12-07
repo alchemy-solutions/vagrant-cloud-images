@@ -6,6 +6,34 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "00c00092daf85aa083ef1abcca5200e9a9c6ffb7d8a3ec0126ee7a7a8784201d",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "d6f96fa36c2fe5a221734b3b23f5a328edae12673bb4d7a94787a5d46a2e207c",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "8145656ce01188c1f99b027d5f500eeb63568773d6a24935a5fc9bd605d32978",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "2acdd93464626d5eae42e294f4a951301e3f43d16985601486f7076f002bacc7",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-9-9.9.20261130/almalinux-9-9.9.20261130-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
                     "checksum": "5abe8ed08b3882e34addc5268b67c6cf32b716d66078a5e29c5381b7290a2fbc",
                     "checksum_type": "sha256",
                     "name": "virtualbox",

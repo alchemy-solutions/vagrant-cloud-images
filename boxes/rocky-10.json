@@ -6,6 +6,34 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "fa962f490454b10eee82aa6092838aa76dd42d9c9735ae387c04b93d03ded4c6",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "72483e5eff147ae2bc2b43acbbeab90fbfa3411ceaf0e03ed6726e382cfb71ec",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "e7e8172272859eb515862e7303011f1bbc579654daba1d91e2861c7ba5ef088f",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "d073ef5d130554dec64c50c1112c458779f9ba400113eda2fb0b2c25402646e5",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-10-10.3.20261112.0/rocky-10-10.3.20261112.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
                     "checksum": "100e56e807b70109b9e3d220f5bb89874252510ec863defa8697b56a558c674d",
                     "checksum_type": "sha256",
                     "name": "virtualbox",

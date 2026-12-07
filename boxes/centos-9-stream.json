@@ -6,6 +6,34 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "e7377ce1a23f2f8ecd709ef49530d2d67dfa18137956df4fe4ab25f2705fbf19",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "6d49a1a4d29aad6e111f5aea565617764873b8400b24d0b4f87e19d3a62d1bef",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "16485c23e87de23e645d7645294d091bd3dfd707126d697905740ecc75c72206",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "f4d82c55e84ff3525c0e2407ef056d9f398800c1bda83d36edb47217a4835561",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
                     "checksum": "8d37f79f49ebddae72b42089735a4d20442ddf6395beb0ada3d13c14c8e9bc5c",
                     "checksum_type": "sha256",
                     "name": "virtualbox",

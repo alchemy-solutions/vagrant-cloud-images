@@ -6,6 +6,34 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "c5cb8ee2ed3cfa31fb85631f5034744c9d6717cf669fd94c01de4fbf9816edd5",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "e033794225ffc2663320f898a4e95c4f4115f2e42e9e436a8c48d639d567faca",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "627f3036c580057f64ae26bf254772aeed18a9933a1170d2f5cdcdf068893e52",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "3727f0ed522a4fe0c18cb611c766bde7a5c688dc1ed1ed917e9e70c7ae4a9ab6",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261204.0/amazon-linux-2023-12.20261204.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
                     "checksum": "388648921c24a7a332182ea643945fb54c24a67ee11effe8ec383d90f3e8f549",
                     "checksum_type": "sha256",
                     "name": "virtualbox",
