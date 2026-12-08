@@ -2,21 +2,36 @@
 
 Each `*.json` file is a [Vagrant box metadata](https://developer.hashicorp.com/vagrant/docs/boxes/format#box-metadata) catalog for one box name.
 
-**Important:** point `config.vm.box_url` at a URL that returns `Content-Type: application/json`.  
-`raw.githubusercontent.com` serves these files as `text/plain`, and Vagrant then tries to extract the response as a `.box` archive. Use jsDelivr instead:
+## Consumer `box_url` requirements
+
+1. **`Content-Type: application/json`** — otherwise Vagrant downloads the body and runs `bsdtar` as if it were a `.box`.  
+   `raw.githubusercontent.com` serves these files as `text/plain` → broken.
+2. **No `@` in the URL** — Vagrant 2.4.x `CredentialScrubber` / Ruby `URI` treats `@…` as userinfo and raises  
+   `URI::InvalidURIError: password component depends user component` during `BoxAdd#add_from_metadata`.  
+   That rules out jsDelivr paths like `cdn.jsdelivr.net/gh/org/repo@main/...`.
+
+Primary host: **GitHub Pages** (`.github/workflows/pages.yml`):
 
 ```ruby
 Vagrant.configure("2") do |config|
-  config.vm.box = "cloud-image/almalinux-10"
-  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/almalinux-10.json"
+  config.vm.box = "cloud-image/ubuntu-24.04"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-24.04.json"
+  # Prefer an explicit provider; some plugins (e.g. vagrant-qemu) may probe libvirt first.
+  # config.vm.provider "qemu"
 end
 ```
 
-Verify Content-Type:
-
 ```bash
-curl -sI "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/almalinux-10.json" | grep -i content-type
-# application/json; charset=utf-8
+curl -sI "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-24.04.json" | grep -i content-type
+# expect: application/json
 ```
 
-Provider `.box` files are GitHub Release assets tagged `{box-name}-{version}` (for example `almalinux-10-10.3.20261116.0`).
+Catalogs include `libvirt`, `qemu`, and `virtualbox` provider entries where built (see each JSON).
+
+### One-time repo setup
+
+1. **Settings → Pages**
+2. **Build and deployment → Source** → **GitHub Actions**
+3. Merge/push (or **Actions → Deploy box catalogs to GitHub Pages → Run workflow**)
+
+Provider `.box` files remain GitHub Release assets tagged `{box-name}-{version}`.
