@@ -1,0 +1,53 @@
+{
+    "description": "Ubuntu 14.04 LTS (Trusty Tahr) Cloud Image",
+    "name": "cloud-image/ubuntu-14.04",
+    "versions": [
+        {
+            "version": "20191107.0.1",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "4415e57575ecd76300a694f513d4836372c630e73587b63dc708ca03a7d89ace",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "01280eefc27408a74886cf275c77abcc5261d2a7c48ce23c5e79df01b34307f3",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "20b235e5974ffbaa15653ae6dd977ee8ed58529192c7ac6795c58a547b2ae8d0",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "6af956e04ba3df312ec7c0f71688aa8ffd2e9343f4bb94e0c7b962752d6d2301",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "4c25247e9bfa5d5f785b9608285dc58ee657dc6a0aecc43fdc1e26c231dd8012",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-14.04-20191107.0.1/ubuntu-14.04-20191107.0.1-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "2d126b11433777e0d5080072b4c2eab313cbc1d805cc35ff03130dbfb29f4b0e",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

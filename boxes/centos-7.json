@@ -1,0 +1,32 @@
+{
+    "description": "CentOS 7",
+    "name": "cloud-image/centos-7",
+    "versions": [
+        {
+            "version": "2211.0.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-7-2211.0.0/centos-7-2211.0.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "8a9f4d389108eba750a6b237e40959f2f70f32fddf4127d2cc1194e6cda20304",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-7-2211.0.0/centos-7-2211.0.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "5ae3b2d4e9a72f4d1593ab085729241ee6c641168592825b16150bf388a3b239",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-7-2211.0.0/centos-7-2211.0.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "8e72632df5284f417cab8f5f9c1b55a6b1b1f913e16118277633509d0f3f5189",
+                    "architecture": "amd64"
+                }
+            ]
+        }
+    ]
+}

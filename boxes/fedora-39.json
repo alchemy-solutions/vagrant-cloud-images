@@ -1,0 +1,39 @@
+{
+    "description": "Fedora 39 Cloud Image",
+    "name": "cloud-image/fedora-39",
+    "versions": [
+        {
+            "version": "1.5.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-39-1.5.0/fedora-39-1.5.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "42e5ec84e32fc37aa7797ae4a5f09cac6133e8f782153718f75b939e8effb11a",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-39-1.5.0/fedora-39-1.5.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "b76d6abe4656943a506bf341c9630aedd8b38d268433d2ddeed1b6c348be3be7",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-39-1.5.0/fedora-39-1.5.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "b2b82ef02ed24c25de313a53024bbad5ac1ec66a9d7ca31d31a3f40ce6a439fa",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-39-1.5.0/fedora-39-1.5.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "0fc26c3c44f5e13944552201f3dd17ee1c68c6abc1aef0b727bbc9a9bc27b78d",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

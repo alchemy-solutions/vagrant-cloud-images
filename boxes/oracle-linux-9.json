@@ -1,0 +1,58 @@
+{
+    "description": "Oracle Linux 9 Cloud Image",
+    "name": "cloud-image/oracle-linux-9",
+    "versions": [
+        {
+            "version": "9.8.293",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.293/oracle-linux-9-9.8.293-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1a95674d71537da459943d095ed24d3d52395e4aacf10ade7d60f84cf7c7d212",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.293/oracle-linux-9-9.8.293-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "efc6c5c58358b6e90712c979e15c6a47cde6b35551d27d31f07601ece6f47bdb",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.293/oracle-linux-9-9.8.293-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "e48c8581859244bf965ad5bcfed3364e44a4d6222c5b8d3c4675a03da68340b1",
+                    "architecture": "amd64"
+                }
+            ]
+        },
+        {
+            "version": "9.8.181",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.181/oracle-linux-9-9.8.181-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "dac5544cf149cb30234072d203fa9fb76f23014589e0bd84743ae3c8f2ac861d",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.181/oracle-linux-9-9.8.181-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "062a72a7f43eca91aa3e03293adb449c4d88bf5521cb41233ba5366c4e29f615",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-9-9.8.181/oracle-linux-9-9.8.181-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "bd1df070aaba2bd440bba1163fccdc8db460c0cbce53c560b97c8c801934e378",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

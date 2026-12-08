@@ -1,0 +1,53 @@
+{
+    "description": "openSUSE Leap 16.0 Cloud Image",
+    "name": "cloud-image/opensuse-leap-16.0",
+    "versions": [
+        {
+            "version": "14.10.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1f56cfb0761abb2b7c2fd8c240334a64031fb8274ec202674df0c442be4624cb",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "736776e50932bd3ba64351da72b00d00134574930847a864c79cf38c174ae1e0",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "29153a5bba7f2f9bb8ca6d5a775a892f4d39a7a13f3f21a477c2c5edc52b4844",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "b3f48454ccd2e451b28c2659234f9e2614401bc8d577b1ba2d992689ae054d08",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "ccc8cd877b289de9f291d99ebdeff92d77c22293683fe7eb6010887113f9437f",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/opensuse-leap-16.0-14.10.0/opensuse-leap-16.0-14.10.0-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1e78a310b25508a9e4fcb58d5c9ff1b59a51e40e6e3ca464e9a456027cd59c54",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "description": "Fedora 38 Cloud Image",
+    "name": "cloud-image/fedora-38",
+    "versions": [
+        {
+            "version": "1.6.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-38-1.6.0/fedora-38-1.6.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "e9db3af3031c0f48bed4aa92b4e5885f1c7626007324f3fe310595bc549e84ea",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-38-1.6.0/fedora-38-1.6.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "d2b13b49cb4b4aebea4409cbfff64aae8de9add47c530f291f6876aeedcd7fb5",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-38-1.6.0/fedora-38-1.6.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "7f973e0836d66f22afa4bdc5055f44444a405f8137556c7f427151fa3f9256c0",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-38-1.6.0/fedora-38-1.6.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "4f099b700d06fcdd86ca541620425076537b56f0b8df640e75fa1b306e2b4cce",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

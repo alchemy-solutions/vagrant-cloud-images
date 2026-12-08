@@ -1,0 +1,32 @@
+{
+    "description": "CentOS Stream 8",
+    "name": "cloud-image/centos-8-stream",
+    "versions": [
+        {
+            "version": "20240603.0.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-8-stream-20240603.0.0/centos-8-stream-20240603.0.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "76fa8f515b5f58098d5e3c7a9d7347c45f8d420e3d427a13aea962c003a56c97",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-8-stream-20240603.0.0/centos-8-stream-20240603.0.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "dbf9964719db241cf60738afe25ec45828e1c496581f62c8690d91225cb9d334",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-8-stream-20240603.0.0/centos-8-stream-20240603.0.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "e150ea8b5bf7fbdc755aa1f090babb87a330c037227f17da6464cfde35a9f40b",
+                    "architecture": "amd64"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+{
+    "description": "Oracle Linux 10 Cloud Image",
+    "name": "cloud-image/oracle-linux-10",
+    "versions": [
+        {
+            "version": "10.1.291",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.291/oracle-linux-10-10.1.291-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "e0f866b8d2e6f5658b12f120a806745979558010bb2ccc3466abb1a844afeaca",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.291/oracle-linux-10-10.1.291-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1ec7223455e7c9c41567c4a0b93fe8ec4422abf9383f44829e0def5062ed0b58",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.291/oracle-linux-10-10.1.291-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "b7d071f8279e9b73b8c1cbda89dd27363aa163664aab36c3dbcf5491877dc13b",
+                    "architecture": "amd64"
+                }
+            ]
+        },
+        {
+            "version": "10.1.177",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.177/oracle-linux-10-10.1.177-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "daf581f94178bd8cca2a306a1c665a6f27e9dd6add7334d1c5a5f759c59103c0",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.177/oracle-linux-10-10.1.177-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "0695943b3fcd6021357e9eb5fecd15b5665f7f8bf31cd0db64520be5cb67c418",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-10-10.1.177/oracle-linux-10-10.1.177-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "a4def249f1cf7ba176b6bfee71a3ea545388e6cfccaea1c7d11ab77b487929fc",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

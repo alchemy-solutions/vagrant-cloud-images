@@ -1,0 +1,53 @@
+{
+    "description": "Debian 10 (Buster) Cloud Image",
+    "name": "cloud-image/debian-10",
+    "versions": [
+        {
+            "version": "20240703.1797.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "0bf999bc1264e62d3e30388b723925ee9ffa108de04e9021effd048760aa1dcd",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1099ea4bd1825cf0e22698479947389aed434cb228cae5acbfebb6040aa7c13e",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "10631895c8423a5b312d145a1b77919650bccfcdd901e12eb78398566de93379",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "a7fd0f1377866e5897556f15dca01e67714f3113c12b69acfc571f236dcfd8cb",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "64cd1fea231f2a15a0ef469c05bdd6677cada8d41138e09ec09c6ce9e22d0899",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-10-20240703.1797.0/debian-10-20240703.1797.0-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "0154838024a251c2056683a3251fbaea18b41bc38687ec7b1192b3453dc655d3",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}
