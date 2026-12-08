@@ -196,36 +196,43 @@ def download_url(user: str, box: str, version: str, provider: str, arch: str, to
 
 
 def download_file(url: str, dest: Path, token: str | None = None) -> str:
-    """Download URL to dest; return sha256 hex digest (retries on timeout)."""
+    """Download URL to dest via curl (resume-friendly); return sha256 hex digest."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    headers = {"User-Agent": USER_AGENT}
+    if dest.exists():
+        dest.unlink()
+    cmd = [
+        "curl",
+        "-fL",
+        "--retry",
+        "5",
+        "--retry-delay",
+        "5",
+        "--retry-all-errors",
+        "--connect-timeout",
+        "30",
+        "--max-time",
+        "0",
+        "-A",
+        USER_AGENT,
+        "-o",
+        str(dest),
+        url,
+    ]
     if token:
-        headers["Authorization"] = f"Bearer {token}"
-    last_err: Exception | None = None
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            h = hashlib.sha256()
-            # Large boxes; allow long idle reads.
-            with urllib.request.urlopen(req, timeout=1800) as resp, open(dest, "wb") as fh:
-                while True:
-                    chunk = resp.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    fh.write(chunk)
-                    h.update(chunk)
-            return h.hexdigest()
-        except Exception as exc:  # noqa: BLE001
-            last_err = exc
-            if dest.exists():
-                dest.unlink()
-            print(f"  download retry {attempt + 1}: {exc}", file=sys.stderr)
-            time.sleep(5 * (attempt + 1))
-            # Refresh signed HCP URL by re-raising to caller for new URL on last fails
-            if attempt == 3:
+        cmd[1:1] = ["-H", f"Authorization: Bearer {token}"]  # rarely needed for signed S3 URLs
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        if dest.exists():
+            dest.unlink()
+        raise RuntimeError(f"curl download failed (rc={proc.returncode}): {proc.stderr.strip()[:500]}")
+    h = hashlib.sha256()
+    with open(dest, "rb") as fh:
+        while True:
+            chunk = fh.read(1024 * 1024)
+            if not chunk:
                 break
-    assert last_err is not None
-    raise last_err
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def gh_env(token: str) -> dict[str, str]:
