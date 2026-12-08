@@ -1,0 +1,53 @@
+{
+    "description": "Alpine Linux v3.19 Cloud Image",
+    "name": "cloud-image/alpine-3.19",
+    "versions": [
+        {
+            "version": "3.19.9-r0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "95517592d869c8b745dbc0b277b36c9ad9927d1afd8a2022ba755eb3e0183bee",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "34034e1aa836ee1bc740e3641546fc1b543ff79964d15e5be6e73fea96556fde",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "3afb768232d22f8ffb9e1873f0151d6df7b5efd3d7e695140cc25cc60027cc11",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "4b8fc5dcb5e87e3163e1bc1f523e4e66a5f2c88123c13f4a08cc3e4a5c172b8f",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "1ac99c469296fed578631d272896f0ff2008c3c85896fc5a10137d470b1d562b",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.19-3.19.9-r0/alpine-3.19-3.19.9-r0-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "073b96213b8be4e0c80c9efde6af0a024b461f9d69775ee9efd520e3ccad9925",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}

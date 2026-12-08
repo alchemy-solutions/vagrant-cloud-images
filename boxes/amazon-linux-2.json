@@ -1,0 +1,53 @@
+{
+    "description": "Amazon Linux 2 Cloud Image",
+    "name": "cloud-image/amazon-linux-2",
+    "versions": [
+        {
+            "version": "2.0.20260629.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "b9ef9a841b723408bbd9e4f1b168ea578e3ba9687261d99ec9a873ec0d696aa6",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "e4d844f1b20d00f252865a88864884f6e89ec4e337043e3844c1a008d1c9e256",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "4fbe88b621f89e85ed521076aad9729aafe38960b19553d7e6b4ed1d1228e30f",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "290d00b522c853c8d6e6612cb2a241837555ab0ed39fbfcd6a995b4a229e8535",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "89d977d433ffed20c2366d25407d5bb192b5b55dec781c8025d5453e9a26dee7",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2-2.0.20260629.0/amazon-linux-2-2.0.20260629.0-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "06337bf58d1d44177e24a0413d7b81f2733b4fb2eba09f921367cc9d6078ba16",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}
