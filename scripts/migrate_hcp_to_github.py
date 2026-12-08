@@ -196,21 +196,36 @@ def download_url(user: str, box: str, version: str, provider: str, arch: str, to
 
 
 def download_file(url: str, dest: Path, token: str | None = None) -> str:
-    """Download URL to dest; return sha256 hex digest."""
+    """Download URL to dest; return sha256 hex digest (retries on timeout)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     headers = {"User-Agent": USER_AGENT}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, headers=headers)
-    h = hashlib.sha256()
-    with urllib.request.urlopen(req, timeout=600) as resp, open(dest, "wb") as fh:
-        while True:
-            chunk = resp.read(1024 * 1024)
-            if not chunk:
+    last_err: Exception | None = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            h = hashlib.sha256()
+            # Large boxes; allow long idle reads.
+            with urllib.request.urlopen(req, timeout=1800) as resp, open(dest, "wb") as fh:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    fh.write(chunk)
+                    h.update(chunk)
+            return h.hexdigest()
+        except Exception as exc:  # noqa: BLE001
+            last_err = exc
+            if dest.exists():
+                dest.unlink()
+            print(f"  download retry {attempt + 1}: {exc}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
+            # Refresh signed HCP URL by re-raising to caller for new URL on last fails
+            if attempt == 3:
                 break
-            fh.write(chunk)
-            h.update(chunk)
-    return h.hexdigest()
+    assert last_err is not None
+    raise last_err
 
 
 def gh_env(token: str) -> dict[str, str]:
@@ -243,6 +258,8 @@ def ensure_release(
     dry_run: bool,
 ) -> None:
     tag = release_tag(box, version)
+    # Prefer a freshly resolved token (installation tokens can rotate).
+    token = github_token() or token
     existing = gh_release_assets(repo, tag, token)
     if existing is not None:
         return
@@ -268,7 +285,20 @@ def ensure_release(
     if dry_run:
         print(f"  [dry-run] {' '.join(cmd)}")
         return
-    subprocess.check_call(cmd, env=gh_env(token))
+    for attempt in range(3):
+        token = github_token() or token
+        proc = subprocess.run(cmd, capture_output=True, text=True, env=gh_env(token))
+        if proc.returncode == 0:
+            return
+        err = (proc.stderr or proc.stdout or "").strip()
+        # Race / retry after transient 401: release may already exist.
+        if gh_release_assets(repo, tag, token) is not None:
+            return
+        if "already exists" in err.lower():
+            return
+        print(f"  release create attempt {attempt + 1} failed: {err}", file=sys.stderr)
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"Failed to ensure GitHub Release {tag}")
 
 
 def upload_asset(repo: str, tag: str, path: Path, token: str, clobber: bool, dry_run: bool) -> None:
@@ -511,18 +541,32 @@ def sync_box(
                 print(f"  [dry-run] would download → upload {name}")
                 uploaded.append(name)
                 continue
-            url = download_url(user, box, version, provider, arch, token_hcp)
-            try:
-                checksum = download_file(url, dest)
-            except urllib.error.HTTPError as exc:
-                if exc.code in (401, 403):
-                    raise RuntimeError(
-                        "HCP download unauthorized. Set VAGRANT_CLOUD_TOKEN "
-                        "(or run `hcp auth login` / HCP_ACCESS_TOKEN)."
-                    ) from exc
-                raise
+            checksum = None
+            last_dl_err: Exception | None = None
+            for dl_attempt in range(3):
+                try:
+                    url = download_url(user, box, version, provider, arch, token_hcp)
+                    checksum = download_file(url, dest)
+                    break
+                except urllib.error.HTTPError as exc:
+                    last_dl_err = exc
+                    if exc.code in (401, 403):
+                        raise RuntimeError(
+                            "HCP download unauthorized. Set VAGRANT_CLOUD_TOKEN "
+                            "(or run `hcp auth login` / HCP_ACCESS_TOKEN)."
+                        ) from exc
+                    print(f"  download HTTP {exc.code}, retrying with fresh URL…", file=sys.stderr)
+                    time.sleep(3)
+                except Exception as exc:  # noqa: BLE001
+                    last_dl_err = exc
+                    print(f"  download failed ({exc}), retrying with fresh URL…", file=sys.stderr)
+                    time.sleep(3)
+            if checksum is None:
+                assert last_dl_err is not None
+                raise last_dl_err
 
             print(f"  upload {name} ({dest.stat().st_size} bytes, sha256={checksum[:12]}…)")
+            token_gh = github_token() or token_gh
             ensure_release(repo, box, version, description, catalog_url, token_gh, dry_run=False)
             upload_asset(repo, tag, dest, token_gh, clobber=clobber, dry_run=False)
 
@@ -651,21 +695,33 @@ def main() -> int:
     print(f"Syncing {len(todo)} box versions ({sum(len(t['providers']) for t in todo)} assets)")
     for item in todo:
         print(f"\n=== {item['box']} {item['version']} ({len(item['providers'])} assets) ===")
-        result = sync_box(
-            user=args.user,
-            repo=args.repo,
-            box=item["box"],
-            version=item["version"],
-            description=item["description"],
-            token_gh=token_gh,
-            token_hcp=token_hcp,
-            work_dir=args.work_dir,
-            boxes_dir=args.boxes_dir,
-            pages_base=args.pages_base.rstrip("/"),
-            dry_run=args.dry_run,
-            clobber=args.clobber,
-            keep=args.keep,
-        )
+        token_gh = github_token() or token_gh
+        try:
+            result = sync_box(
+                user=args.user,
+                repo=args.repo,
+                box=item["box"],
+                version=item["version"],
+                description=item["description"],
+                token_gh=token_gh,
+                token_hcp=token_hcp,
+                work_dir=args.work_dir,
+                boxes_dir=args.boxes_dir,
+                pages_base=args.pages_base.rstrip("/"),
+                dry_run=args.dry_run,
+                clobber=args.clobber,
+                keep=args.keep,
+            )
+        except Exception as exc:  # noqa: BLE001 — continue remaining boxes
+            print(f"  FATAL for {item['box']} {item['version']}: {exc}", file=sys.stderr)
+            result = {
+                "box": item["box"],
+                "version": item["version"],
+                "status": "fatal",
+                "uploaded": [],
+                "skipped": [],
+                "failed": [{"asset": "*", "error": str(exc)}],
+            }
         results.append(result)
         print(f"  → {result['status']}: uploaded={len(result.get('uploaded') or [])} skipped={len(result.get('skipped') or [])} failed={len(result.get('failed') or [])}")
 

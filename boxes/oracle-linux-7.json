@@ -1,0 +1,32 @@
+{
+    "description": "Oracle Linux 7 Cloud Image",
+    "name": "cloud-image/oracle-linux-7",
+    "versions": [
+        {
+            "version": "7.9.257",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-7-7.9.257/oracle-linux-7-7.9.257-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "3135b40307896c45b58f50ab3acb434fa8520f45d89d491e42d70055c4d825d8",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-7-7.9.257/oracle-linux-7-7.9.257-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "8ddc7e99b37427f372db647d6e8975e0b69364cebc14a278e09753121f1af36a",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/oracle-linux-7-7.9.257/oracle-linux-7-7.9.257-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "2e0867edf61fb11723f91230cb031afe73cc7f302123641e6b4ebf18681f20eb",
+                    "architecture": "amd64"
+                }
+            ]
+        }
+    ]
+}
