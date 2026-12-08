@@ -45,7 +45,9 @@ github_release_tag: "{{ vagrant_box_name }}-{{ vagrant_box_version }}"
 github_asset_url: "https://github.com/{{ github_repository }}/releases/download/{{ github_release_tag }}/{{ vagrant_box_file }}"
 box_metadata_dir: "{{ playbook_dir }}/../boxes"
 box_metadata_path: "{{ box_metadata_dir }}/{{ vagrant_box_name }}.json"
-box_metadata_url: "https://raw.githubusercontent.com/{{ github_repository }}/main/boxes/{{ vagrant_box_name }}.json"
+# jsDelivr serves application/json; raw.githubusercontent.com is text/plain and
+# Vagrant treats that as a .box archive instead of catalog metadata.
+box_metadata_url: "https://cdn.jsdelivr.net/gh/{{ github_repository }}@main/boxes/{{ vagrant_box_name }}.json"
 box_catalog_name: "{{ vagrant_cloud_user }}/{{ vagrant_box_name }}"
 
 # Legacy HCP Vagrant Cloud (publish_backend=hcp)

@@ -5,7 +5,7 @@ Create a minimal `Vagrantfile` file as follow:
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "{{ vagrant_cloud_user }}/{{ vagrant_box_name }}"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/{{ vagrant_box_name }}.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/{{ vagrant_box_name }}.json"
 {% include 'templates/vagrant-' + distro.code + '.md.j2' ignore missing %}
 
   # Disable synced folder

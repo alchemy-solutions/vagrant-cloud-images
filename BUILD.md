@@ -37,7 +37,7 @@ Use `-e` to set a variable:
 ## Publish layout
 - Release tag: `{box}-{version}` e.g. `almalinux-10-10.2.20260817.0`
 - Asset: `{box}-{version}-{arch}-{provider}.box`
-- Catalog: `boxes/{box}.json` (Vagrant `box_url` metadata)
+- Catalog: `boxes/{box}.json` (Vagrant `box_url` metadata via jsDelivr so Content-Type is `application/json`)
 
 ## Troubleshooting
 - `guestfish: command not found` – install the required packages (`libguestfs-tools`).

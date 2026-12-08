@@ -7,8 +7,10 @@ cloud images of various GNU/Linux distributions with no modifications at
 all (or, at least, the minimum possible).
 
 Boxes are published as **GitHub Release** assets. Point Vagrant at the per-box
-catalog JSON under [`boxes/`](boxes/) (see usage below). Legacy HCP Vagrant
-Cloud hosting is deprecated.
+catalog JSON under [`boxes/`](boxes/) via **jsDelivr** (see usage below) so the
+response is `application/json`—`raw.githubusercontent.com` is `text/plain` and
+Vagrant will try to unpack it as a `.box`. Legacy HCP Vagrant Cloud hosting is
+deprecated.
 
 | distribution | vagrant box | EOS | EOL |
 | ------------ | ----------- | --- | --- |
@@ -18,7 +20,7 @@ Cloud hosting is deprecated.
 {% set eol = release.eol|default(eos) %}
 {% set box_name = distro.code+'-'+release.code|default(release.version) %}
 {% set cloud_image = 'cloud-image/'+box_name %}
-{% set cloud_image_url = 'https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/'+box_name+'.json' %}
+{% set cloud_image_url = 'https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/'+box_name+'.json' %}
 | {{ release.description }} | [{{ cloud_image }}]({{ cloud_image_url }}) | {% if distro.rolling|default(False) %}:green_circle: | :green_circle:{% else %}{% if eos|is_expired %}:red_circle: `{{ eos }}`{% else %}{% if eos == None %}-{% else %}:green_circle: `{{ eos }}`{% endif %}{% endif %} | {% if eol|is_expired %}:red_circle: `{{ eol }}`{% else %}{% if eol == None %}-{% else %}:green_circle: `{{ eol }}`{% endif %}{% endif %}{% endif %} |
 {% endfor %}
 {% endfor %}
@@ -90,7 +92,7 @@ There are multiple Vagrant providers available:
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/<choose-a-distro>.json"
 end
 ```
 
@@ -113,7 +115,7 @@ Create a minimal `Vagrantfile` as follow:
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 end
 ```
@@ -134,7 +136,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-libvirt"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
   #config.vm.synced_folder ".", "/vagrant", type: "nfs", nfs_udp: false
 
@@ -189,7 +191,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
   config.vm.provider :qemu do |qemu|
@@ -220,7 +222,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://cdn.jsdelivr.net/gh/alchemy-solutions/vagrant-cloud-images@main/boxes/<choose-a-distro>.json"
   config.vm.box_architecture = "amd64"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
