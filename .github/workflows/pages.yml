@@ -1,0 +1,55 @@
+name: Deploy box catalogs to GitHub Pages
+
+# Serves boxes/*.json at:
+#   https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<box>.json
+# with Content-Type application/json (unlike raw.githubusercontent.com text/plain).
+#
+# One-time setup (repo admin): Settings → Pages → Build and deployment → Source:
+#   GitHub Actions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'boxes/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Assemble site
+        run: |
+          mkdir -p _site/boxes
+          cp boxes/*.json _site/boxes/
+          # Prevent Jekyll from ignoring files / altering Content-Type behavior
+          touch _site/.nojekyll
+          printf '%s\n' \
+            '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vagrant box catalogs</title></head>' \
+            '<body><h1>Vagrant box catalogs</h1><ul>' \
+            > _site/index.html
+          for f in boxes/*.json; do
+            name=$(basename "$f")
+            printf '<li><a href="boxes/%s">%s</a></li>\n' "$name" "$name" >> _site/index.html
+          done
+          printf '%s\n' '</ul></body></html>' >> _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -7,52 +7,59 @@ cloud images of various GNU/Linux distributions with no modifications at
 all (or, at least, the minimum possible).
 
 Boxes are published as **GitHub Release** assets. Point Vagrant at the per-box
-catalog JSON under [`boxes/`](boxes/) (see usage below). Legacy HCP Vagrant
-Cloud hosting is deprecated.
+catalog JSON on **GitHub Pages** (see usage below):
+
+- Must be `Content-Type: application/json` — `raw.githubusercontent.com` is
+  `text/plain` and Vagrant unpacks it as a `.box`.
+- Must **not** contain `@` in the URL — Vagrant 2.4.x’s credential scrubber
+  mis-parses `@` as URI userinfo (`URI::InvalidURIError`). Avoid jsDelivr
+  `@ref` paths for `box_url`.
+
+Legacy HCP Vagrant Cloud hosting is deprecated.
 
 | distribution | vagrant box | EOS | EOL |
 | ------------ | ----------- | --- | --- |
-| AlmaLinux 10 | [cloud-image/almalinux-10](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/almalinux-10.json) | :green_circle: `May 2030` | :green_circle: `May 2035` |
-| AlmaLinux 9 | [cloud-image/almalinux-9](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/almalinux-9.json) | :green_circle: `May 2027` | :green_circle: `May 2032` |
-| AlmaLinux 8 | [cloud-image/almalinux-8](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/almalinux-8.json) | :red_circle: `May 2024` | :green_circle: `Mar 2029` |
-| Alpine Linux v3.24 | [cloud-image/alpine-3.24](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.24.json) | :green_circle: `Jun 2028` | :green_circle: `Jun 2028` |
-| Alpine Linux v3.23 | [cloud-image/alpine-3.23](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.23.json) | :green_circle: `Nov 2027` | :green_circle: `Nov 2027` |
-| Alpine Linux v3.22 | [cloud-image/alpine-3.22](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.22.json) | :green_circle: `May 2027` | :green_circle: `May 2027` |
-| Alpine Linux v3.21 | [cloud-image/alpine-3.21](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.21.json) | :red_circle: `Nov 2026` | :red_circle: `Nov 2026` |
-| Alpine Linux v3.20 | [cloud-image/alpine-3.20](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.20.json) | :red_circle: `Apr 2026` | :red_circle: `Apr 2026` |
-| Alpine Linux v3.19 | [cloud-image/alpine-3.19](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/alpine-3.19.json) | :red_circle: `Nov 2025` | :red_circle: `Nov 2025` |
-| Amazon Linux 2023 | [cloud-image/amazon-linux-2023](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/amazon-linux-2023.json) | :green_circle: `Sep 2029` | :green_circle: `Sep 2029` |
-| Amazon Linux 2 | [cloud-image/amazon-linux-2](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/amazon-linux-2.json) | :red_circle: `Jun 2026` | :red_circle: `Jun 2026` |
-| Arch Linux | [cloud-image/arch-linux](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/arch-linux.json) | :green_circle: | :green_circle: |
-| CentOS Stream 10 | [cloud-image/centos-10-stream](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/centos-10-stream.json) | :green_circle: `Jan 2030` | :green_circle: `Jan 2030` |
-| CentOS Stream 9 | [cloud-image/centos-9-stream](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/centos-9-stream.json) | :green_circle: `May 2027` | :green_circle: `May 2027` |
-| CentOS Stream 8 | [cloud-image/centos-8-stream](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/centos-8-stream.json) | :red_circle: `May 2024` | :red_circle: `May 2024` |
-| CentOS 8 | [cloud-image/centos-8](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/centos-8.json) | :red_circle: `Dec 2021` | :red_circle: `Dec 2021` |
-| CentOS 7 | [cloud-image/centos-7](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/centos-7.json) | :red_circle: `Jun 2024` | :red_circle: `Jun 2024` |
-| Debian 13 (Trixie) | [cloud-image/debian-13](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/debian-13.json) | :green_circle: `Aug 2028` | :green_circle: `Aug 2030` |
-| Debian 12 (Bookworm) | [cloud-image/debian-12](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/debian-12.json) | :red_circle: `Jun 2026` | :green_circle: `Jun 2028` |
-| Debian 11 (Bullseye) | [cloud-image/debian-11](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/debian-11.json) | :red_circle: `Aug 2024` | :red_circle: `Jun 2026` |
-| Debian 10 (Buster) | [cloud-image/debian-10](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/debian-10.json) | :red_circle: `Aug 2022` | :red_circle: `Jun 2024` |
-| Fedora 44 | [cloud-image/fedora-44](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-44.json) | :green_circle: `Jun 2027` | :green_circle: `Jun 2027` |
-| Fedora 43 | [cloud-image/fedora-43](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-43.json) | :green_circle: `Dec 2026` | :green_circle: `Dec 2026` |
-| Fedora 42 | [cloud-image/fedora-42](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-42.json) | :red_circle: `May 2026` | :red_circle: `May 2026` |
-| Fedora 41 | [cloud-image/fedora-41](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-41.json) | :red_circle: `Nov 2025` | :red_circle: `Nov 2025` |
-| Fedora 40 | [cloud-image/fedora-40](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-40.json) | :red_circle: `May 2025` | :red_circle: `May 2025` |
-| Fedora 39 | [cloud-image/fedora-39](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/fedora-39.json) | :red_circle: `Nov 2024` | :red_circle: `Nov 2024` |
-| Oracle Linux 10 | [cloud-image/oracle-linux-10](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/oracle-linux-10.json) | :green_circle: `Jun 2035` | :green_circle: `Jun 2038` |
-| Oracle Linux 9 | [cloud-image/oracle-linux-9](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/oracle-linux-9.json) | :green_circle: `Jun 2032` | :green_circle: `Jun 2035` |
-| Oracle Linux 8 | [cloud-image/oracle-linux-8](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/oracle-linux-8.json) | :green_circle: `Jul 2029` | :green_circle: `Jul 2032` |
-| Oracle Linux 7 | [cloud-image/oracle-linux-7](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/oracle-linux-7.json) | :red_circle: `Dec 2024` | :green_circle: `Jul 2029` |
-| Rocky Linux 10 (Red Quartz) | [cloud-image/rocky-10](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/rocky-10.json) | :green_circle: `May 2030` | :green_circle: `May 2035` |
-| Rocky Linux 9 (Blue Onyx) | [cloud-image/rocky-9](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/rocky-9.json) | :green_circle: `May 2027` | :green_circle: `May 2032` |
-| Rocky Linux 8 (Green Obsidian) | [cloud-image/rocky-8](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/rocky-8.json) | :red_circle: `May 2024` | :green_circle: `May 2029` |
-| Ubuntu 26.04 LTS (Resolute Racoon) | [cloud-image/ubuntu-26.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-26.04.json) | :green_circle: `Jun 2031` | :green_circle: `Apr 2038` |
-| Ubuntu 24.04 LTS (Noble Numbat) | [cloud-image/ubuntu-24.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-24.04.json) | :green_circle: `Jun 2029` | :green_circle: `Apr 2036` |
-| Ubuntu 22.04 LTS (Jammy Jellyfish) | [cloud-image/ubuntu-22.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-22.04.json) | :green_circle: `Jun 2027` | :green_circle: `Apr 2034` |
-| Ubuntu 20.04 LTS (Focal Fossa) | [cloud-image/ubuntu-20.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-20.04.json) | :red_circle: `Apr 2025` | :green_circle: `Apr 2032` |
-| Ubuntu 18.04 LTS (Bionic Beaver) | [cloud-image/ubuntu-18.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-18.04.json) | :red_circle: `Jun 2023` | :green_circle: `Apr 2030` |
-| Ubuntu 16.04 LTS (Xenial Xerus) | [cloud-image/ubuntu-16.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-16.04.json) | :red_circle: `Apr 2021` | :green_circle: `Apr 2028` |
-| Ubuntu 14.04 LTS (Trusty Tahr) | [cloud-image/ubuntu-14.04](https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/ubuntu-14.04.json) | :red_circle: `Apr 2019` | :red_circle: `Apr 2026` |
+| AlmaLinux 10 | [cloud-image/almalinux-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-10.json) | :green_circle: `May 2030` | :green_circle: `May 2035` |
+| AlmaLinux 9 | [cloud-image/almalinux-9](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-9.json) | :green_circle: `May 2027` | :green_circle: `May 2032` |
+| AlmaLinux 8 | [cloud-image/almalinux-8](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-8.json) | :red_circle: `May 2024` | :green_circle: `Mar 2029` |
+| Alpine Linux v3.24 | [cloud-image/alpine-3.24](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.24.json) | :green_circle: `Jun 2028` | :green_circle: `Jun 2028` |
+| Alpine Linux v3.23 | [cloud-image/alpine-3.23](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.23.json) | :green_circle: `Nov 2027` | :green_circle: `Nov 2027` |
+| Alpine Linux v3.22 | [cloud-image/alpine-3.22](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.22.json) | :green_circle: `May 2027` | :green_circle: `May 2027` |
+| Alpine Linux v3.21 | [cloud-image/alpine-3.21](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.21.json) | :red_circle: `Nov 2026` | :red_circle: `Nov 2026` |
+| Alpine Linux v3.20 | [cloud-image/alpine-3.20](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.20.json) | :red_circle: `Apr 2026` | :red_circle: `Apr 2026` |
+| Alpine Linux v3.19 | [cloud-image/alpine-3.19](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.19.json) | :red_circle: `Nov 2025` | :red_circle: `Nov 2025` |
+| Amazon Linux 2023 | [cloud-image/amazon-linux-2023](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/amazon-linux-2023.json) | :green_circle: `Sep 2029` | :green_circle: `Sep 2029` |
+| Amazon Linux 2 | [cloud-image/amazon-linux-2](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/amazon-linux-2.json) | :red_circle: `Jun 2026` | :red_circle: `Jun 2026` |
+| Arch Linux | [cloud-image/arch-linux](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/arch-linux.json) | :green_circle: | :green_circle: |
+| CentOS Stream 10 | [cloud-image/centos-10-stream](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/centos-10-stream.json) | :green_circle: `Jan 2030` | :green_circle: `Jan 2030` |
+| CentOS Stream 9 | [cloud-image/centos-9-stream](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/centos-9-stream.json) | :green_circle: `May 2027` | :green_circle: `May 2027` |
+| CentOS Stream 8 | [cloud-image/centos-8-stream](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/centos-8-stream.json) | :red_circle: `May 2024` | :red_circle: `May 2024` |
+| CentOS 8 | [cloud-image/centos-8](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/centos-8.json) | :red_circle: `Dec 2021` | :red_circle: `Dec 2021` |
+| CentOS 7 | [cloud-image/centos-7](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/centos-7.json) | :red_circle: `Jun 2024` | :red_circle: `Jun 2024` |
+| Debian 13 (Trixie) | [cloud-image/debian-13](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-13.json) | :green_circle: `Aug 2028` | :green_circle: `Aug 2030` |
+| Debian 12 (Bookworm) | [cloud-image/debian-12](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-12.json) | :red_circle: `Jun 2026` | :green_circle: `Jun 2028` |
+| Debian 11 (Bullseye) | [cloud-image/debian-11](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-11.json) | :red_circle: `Aug 2024` | :red_circle: `Jun 2026` |
+| Debian 10 (Buster) | [cloud-image/debian-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-10.json) | :red_circle: `Aug 2022` | :red_circle: `Jun 2024` |
+| Fedora 44 | [cloud-image/fedora-44](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-44.json) | :green_circle: `Jun 2027` | :green_circle: `Jun 2027` |
+| Fedora 43 | [cloud-image/fedora-43](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-43.json) | :green_circle: `Dec 2026` | :green_circle: `Dec 2026` |
+| Fedora 42 | [cloud-image/fedora-42](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-42.json) | :red_circle: `May 2026` | :red_circle: `May 2026` |
+| Fedora 41 | [cloud-image/fedora-41](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-41.json) | :red_circle: `Nov 2025` | :red_circle: `Nov 2025` |
+| Fedora 40 | [cloud-image/fedora-40](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-40.json) | :red_circle: `May 2025` | :red_circle: `May 2025` |
+| Fedora 39 | [cloud-image/fedora-39](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-39.json) | :red_circle: `Nov 2024` | :red_circle: `Nov 2024` |
+| Oracle Linux 10 | [cloud-image/oracle-linux-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/oracle-linux-10.json) | :green_circle: `Jun 2035` | :green_circle: `Jun 2038` |
+| Oracle Linux 9 | [cloud-image/oracle-linux-9](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/oracle-linux-9.json) | :green_circle: `Jun 2032` | :green_circle: `Jun 2035` |
+| Oracle Linux 8 | [cloud-image/oracle-linux-8](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/oracle-linux-8.json) | :green_circle: `Jul 2029` | :green_circle: `Jul 2032` |
+| Oracle Linux 7 | [cloud-image/oracle-linux-7](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/oracle-linux-7.json) | :red_circle: `Dec 2024` | :green_circle: `Jul 2029` |
+| Rocky Linux 10 (Red Quartz) | [cloud-image/rocky-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/rocky-10.json) | :green_circle: `May 2030` | :green_circle: `May 2035` |
+| Rocky Linux 9 (Blue Onyx) | [cloud-image/rocky-9](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/rocky-9.json) | :green_circle: `May 2027` | :green_circle: `May 2032` |
+| Rocky Linux 8 (Green Obsidian) | [cloud-image/rocky-8](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/rocky-8.json) | :red_circle: `May 2024` | :green_circle: `May 2029` |
+| Ubuntu 26.04 LTS (Resolute Racoon) | [cloud-image/ubuntu-26.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-26.04.json) | :green_circle: `Jun 2031` | :green_circle: `Apr 2038` |
+| Ubuntu 24.04 LTS (Noble Numbat) | [cloud-image/ubuntu-24.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-24.04.json) | :green_circle: `Jun 2029` | :green_circle: `Apr 2036` |
+| Ubuntu 22.04 LTS (Jammy Jellyfish) | [cloud-image/ubuntu-22.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-22.04.json) | :green_circle: `Jun 2027` | :green_circle: `Apr 2034` |
+| Ubuntu 20.04 LTS (Focal Fossa) | [cloud-image/ubuntu-20.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-20.04.json) | :red_circle: `Apr 2025` | :green_circle: `Apr 2032` |
+| Ubuntu 18.04 LTS (Bionic Beaver) | [cloud-image/ubuntu-18.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-18.04.json) | :red_circle: `Jun 2023` | :green_circle: `Apr 2030` |
+| Ubuntu 16.04 LTS (Xenial Xerus) | [cloud-image/ubuntu-16.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-16.04.json) | :red_circle: `Apr 2021` | :green_circle: `Apr 2028` |
+| Ubuntu 14.04 LTS (Trusty Tahr) | [cloud-image/ubuntu-14.04](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-14.04.json) | :red_circle: `Apr 2019` | :red_circle: `Apr 2026` |
 
 ## cloud-init injection
 
@@ -137,7 +144,7 @@ There are multiple Vagrant providers available:
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
 end
 ```
 
@@ -160,7 +167,7 @@ Create a minimal `Vagrantfile` as follow:
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 end
 ```
@@ -181,7 +188,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-libvirt"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
   #config.vm.synced_folder ".", "/vagrant", type: "nfs", nfs_udp: false
 
@@ -236,7 +243,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
   config.vm.provider :qemu do |qemu|
@@ -267,7 +274,7 @@ Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
   config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://raw.githubusercontent.com/alchemy-solutions/vagrant-cloud-images/main/boxes/<choose-a-distro>.json"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
   config.vm.box_architecture = "amd64"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
