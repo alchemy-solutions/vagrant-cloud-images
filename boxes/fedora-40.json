@@ -1,0 +1,53 @@
+{
+    "description": "Fedora 40 Cloud Image",
+    "name": "cloud-image/fedora-40",
+    "versions": [
+        {
+            "version": "1.14.0",
+            "providers": [
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-amd64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "095ee53aa3cad9a3ebbf75ba400ba4b930aae7e88798a27b1f42ee1b1f792d68",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-arm64-libvirt.box",
+                    "checksum_type": "sha256",
+                    "checksum": "ffd0984c8e9c4e4db8c0074b4f37006ab4932d3464f31bd48862144f1cb72e4c",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-amd64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "a40804d4427db81251525e5a5d43b950d16a311550749d84d73b50183ac219eb",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-arm64-qemu.box",
+                    "checksum_type": "sha256",
+                    "checksum": "846395bcd8897f45d8d170d11a663630cf1eea34eec7f65a20830390238fedfd",
+                    "architecture": "arm64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-amd64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "86e87adccced706d73f6a258626ae2013dae5a63de9494aadcaa0111fd20d761",
+                    "architecture": "amd64"
+                },
+                {
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/fedora-40-1.14.0/fedora-40-1.14.0-arm64-virtualbox.box",
+                    "checksum_type": "sha256",
+                    "checksum": "172b8649966d3570fa7c702715b57e8cd63db4447ca6d719f85bb22ba2cabb55",
+                    "architecture": "arm64"
+                }
+            ]
+        }
+    ]
+}
