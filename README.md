@@ -9,12 +9,6 @@ all (or, at least, the minimum possible).
 Boxes are published as **GitHub Release** assets. Point Vagrant at the per-box
 catalog JSON on **GitHub Pages** (see usage below):
 
-- Must be `Content-Type: application/json` — `raw.githubusercontent.com` is
-  `text/plain` and Vagrant unpacks it as a `.box`.
-- Must **not** contain `@` in the URL — Vagrant 2.4.x’s credential scrubber
-  mis-parses `@` as URI userinfo (`URI::InvalidURIError`). Avoid jsDelivr
-  `@ref` paths for `box_url`.
-
 Legacy HCP Vagrant Cloud hosting is deprecated.
 
 | distribution | vagrant box | EOS | EOL |
@@ -142,9 +136,10 @@ There are multiple Vagrant providers available:
 ## virtualbox
 
 ```ruby
+distro = ENV.fetch("DISTRO", "<choose-a-distro>")
 Vagrant.configure("2") do |config|
-  config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
+  config.vm.box = "cloud-image/#{distro}"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/#{distro}.json"
 end
 ```
 
@@ -165,9 +160,10 @@ vagrant plugin install vagrant-libvirt
 Create a minimal `Vagrantfile` as follow:
 
 ```ruby
+distro = ENV.fetch("DISTRO", "<choose-a-distro>")
 Vagrant.configure("2") do |config|
-  config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
+  config.vm.box = "cloud-image/#{distro}"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/#{distro}.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 end
 ```
@@ -184,11 +180,13 @@ Here a more exaustive example (see [documentation](https://vagrant-libvirt.githu
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
+distro = ENV.fetch("DISTRO", "<choose-a-distro>")
+
 Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-libvirt"
 
-  config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
+  config.vm.box = "cloud-image/#{distro}"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/#{distro}.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
   #config.vm.synced_folder ".", "/vagrant", type: "nfs", nfs_udp: false
 
@@ -239,11 +237,13 @@ vagrant plugin install vagrant-qemu
 For an Apple Silicon, create a `Vagrantfile` as follow:
 
 ```ruby
+distro = ENV.fetch("DISTRO", "<choose-a-distro>")
+
 Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
-  config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
+  config.vm.box = "cloud-image/#{distro}"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/#{distro}.json"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
   config.vm.provider :qemu do |qemu|
@@ -270,11 +270,13 @@ end
 To run an x86_64 distro on an Apple Silicon:
 
 ```ruby
+distro = ENV.fetch("DISTRO", "<choose-a-distro>")
+
 Vagrant.configure("2") do |config|
   config.vagrant.plugins = "vagrant-qemu"
 
-  config.vm.box = "cloud-image/<choose-a-distro>"
-  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/<choose-a-distro>.json"
+  config.vm.box = "cloud-image/#{distro}"
+  config.vm.box_url = "https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/#{distro}.json"
   config.vm.box_architecture = "amd64"
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
