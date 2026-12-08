@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "cf4d12a3f4e3f5555b05c3fad6116b11a4bed2ec4761988c866508734306155a",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "9a17f38363278bcb0f2436f46f5738f32bc7426e551f7a4b89020eb723f0f433",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "eee3f37a58ce5a4183fc400153f635f528b28655db3c35bd660a009bf445a0d1",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "5f44423c08bb5ce3ef4974d46b2cd86169a660cfbba0891bb4f2d5b4e282867d",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "5e00ac74c8a6ec4f72357cf0ca61e27b9b49b9fff8ff921acdc247cd5a11453f",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "0c38757765cd7d6d03cbff5da631461551842c9f7b9673904794a36b90f6dcaf",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/almalinux-10-10.3.20261207.0/almalinux-10-10.3.20261207.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "10.3.20261207.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "c1ac717051415bdac8012f441a7f29135fac0308206782b21378230c8539c8a3",
                     "checksum_type": "sha256",
                     "name": "libvirt",
