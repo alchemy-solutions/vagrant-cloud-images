@@ -52,7 +52,10 @@
   
 - name: Record disk size
   set_fact:
-    disk_size: "{{ [cloud_image_size|int, vagrant_disk_size|human_to_bytes]|max }}"
+    disk_size: "{{ disk_size_in_bytes }}"
+    disk_size_gb: "{{ ((disk_size_in_bytes|int) / 1073741824) | round(0, 'ceil') | int }}"
+  vars:
+    disk_size_in_bytes: "{{ [cloud_image_size|int, vagrant_disk_size|human_to_bytes]|max }}"
 
 - name: Convert disk image to {{ vagrant_disk_format }}
   when: distro.disk_format != vagrant_disk_format
