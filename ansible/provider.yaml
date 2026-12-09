@@ -1,27 +1,43 @@
 ---
-- name: Attempt {{ provider }} build for {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}
+- name: Create template vars
+  copy:
+    content: |
+      ---
+      cloud_image_base_url: "{{ release.cloud_image_base_url|default(distro.cloud_image_base_url) }}"
+      cloud_image_file_name: "{{ release.cloud_image_file_name|default(distro.cloud_image_file_name) }}"
+      cloud_image_url: "{{ release.cloud_image_url|default(distro.cloud_image_url) }}"
+      cloud_image_checksum_type: "{{ release.cloud_image_checksum_type|default(distro.cloud_image_checksum_type|default(None)) }}"
+      cloud_image_checksum_url: "{{ release.cloud_image_checksum_url|default(distro.cloud_image_checksum_url|default(None)) }}"
+      cloud_image_version_filter: "{{ (release.cloud_image_version_filter|default(distro.cloud_image_version_filter)) }}"
+      cloud_image_version_pattern: "{{ (release.cloud_image_version_pattern|default(distro.cloud_image_version_pattern)) }}"
+    dest: "{{ build_path }}/distro.yaml"
+  changed_when: false
+
+- name: Load templated vars
+  include_vars: "{{ build_path }}/distro.yaml"
+
+# Isolate get_latest_version failures so include_tasks returns to arch.yaml's
+# provider loop and continues with the next provider. Other build failures still fail.
+- name: Get latest version
   block:
-  - name: Create template vars
-    copy:
-      content: |
-        ---
-        cloud_image_base_url: "{{ release.cloud_image_base_url|default(distro.cloud_image_base_url) }}"
-        cloud_image_file_name: "{{ release.cloud_image_file_name|default(distro.cloud_image_file_name) }}"
-        cloud_image_url: "{{ release.cloud_image_url|default(distro.cloud_image_url) }}"
-        cloud_image_checksum_type: "{{ release.cloud_image_checksum_type|default(distro.cloud_image_checksum_type|default(None)) }}"
-        cloud_image_checksum_url: "{{ release.cloud_image_checksum_url|default(distro.cloud_image_checksum_url|default(None)) }}"
-        cloud_image_version_filter: "{{ (release.cloud_image_version_filter|default(distro.cloud_image_version_filter)) }}"
-        cloud_image_version_pattern: "{{ (release.cloud_image_version_pattern|default(distro.cloud_image_version_pattern)) }}"
-      dest: "{{ build_path }}/distro.yaml"
-    changed_when: false
-
-  - name: Load templated vars
-    include_vars: "{{ build_path }}/distro.yaml"
-
   - name: Get latest version
     set_fact:
       cloud_last_version: "{{ cloud_image_base_url|get_latest_version(cloud_image_version_filter) }}"
+      cloud_version_ok: true
+  rescue:
+  - name: Mark get_latest_version failed
+    set_fact:
+      cloud_version_ok: false
+  - name: Skip provider after get_latest_version failure
+    debug:
+      msg: >-
+        Skipping {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}-{{ provider }}:
+        get_latest_version failed ({{ cloud_image_base_url }}):
+        {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}
 
+- name: Build and publish when version lookup succeeded
+  when: cloud_version_ok | bool
+  block:
   - name: Get version values
     set_fact:
       cloud_image_version: "{{ cloud_last_version.version|default(None) if cloud_last_version.version is defined else None}}"
@@ -72,35 +88,3 @@
         Authorization: "Bearer {{ vagrant_cloud_token }}"
     register: hcp_release_version
     changed_when: hcp_release_version.status == 200
-
-  rescue:
-  - name: Skip failed {{ provider }} build
-    debug:
-      msg: >-
-        Skipping {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}-{{ provider }}
-        after failure in '{{ ansible_failed_task.name | default('unknown') }}':
-        {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}
-
-  - name: Notify failed {{ provider }} build
-    when:
-    - mail_username is defined
-    - mail_password is defined
-    - mail_from is defined
-    - mail_to is defined
-    - smtp_server is defined
-    - smtp_port is defined
-    community.general.mail:
-      host: "{{ smtp_server }}"
-      port: "{{ smtp_port|int }}"
-      username: "{{ mail_username }}"
-      password: "{{ mail_password }}"
-      from: "{{ mail_from }}"
-      to: "{{ mail_to }}"
-      subject: "Skipped build {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}-{{ provider }}"
-      body: |
-        Distro: {{ distro.name }}
-        Release: {{ release.name | default(release.version) }}
-        Arch: {{ arch.name }}
-        Provider: {{ provider }}
-        Failed task: {{ ansible_failed_task.name | default('unknown') }}
-        Error: {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}

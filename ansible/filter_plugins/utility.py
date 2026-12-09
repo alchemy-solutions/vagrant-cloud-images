@@ -9,11 +9,6 @@ from datetime import datetime
 from html.parser import HTMLParser
 from typing import NamedTuple
 
-# Transient TLS/network errors against distro mirrors (e.g. AlmaLinux CDN).
-_URLOPEN_RETRIES = 3
-_URLOPEN_RETRY_DELAY_SEC = 5
-_URLOPEN_TIMEOUT_SEC = 60
-
 try:
     from ansible.errors import AnsibleFilterError
 except ImportError:
@@ -161,51 +156,41 @@ class FilterModule(object):
                 return match.group(1)
         raise AnsibleFilterError("Uknown checksum format")
 
-    def _urlopen_html(self, url):
-        """Fetch URL as HTML, retrying transient network/TLS failures."""
-        last_error = None
-        for attempt in range(_URLOPEN_RETRIES):
-            try:
-                with urllib.request.urlopen(url, timeout=_URLOPEN_TIMEOUT_SEC) as response:
-                    content_type = response.headers.get("Content-Type", "")
-                    if "text/html" not in content_type:
-                        raise AnsibleFilterError("Error: URL does not contain HTML content.")
-                    return response.read().decode("utf-8", errors="ignore")
-            except AnsibleFilterError:
-                raise
-            except Exception as e:
-                last_error = e
-                if attempt + 1 < _URLOPEN_RETRIES:
-                    time.sleep(_URLOPEN_RETRY_DELAY_SEC)
-        raise AnsibleFilterError(f"Error: {last_error}")
-
     def get_links(self, url, pattern=''):
         try:
-            html = self._urlopen_html(url)
-            parser = AnchorLinkExtractor(url, pattern)
-            parser.feed(html)
-            return sorted(parser.links)
-        except AnsibleFilterError:
-            raise
+            with urllib.request.urlopen(url) as response:
+                content_type = response.headers.get("Content-Type", "")
+                if "text/html" not in content_type:
+                    raise AnsibleFilterError("Error: URL does not contain HTML content.")
+                html = response.read().decode("utf-8", errors="ignore")
+                parser = AnchorLinkExtractor(url, pattern)
+                parser.feed(html)
+                return sorted(parser.links)
         except Exception as e:
             raise AnsibleFilterError(f"Error: {e}")
 
     def get_latest_version(self, url, pattern=''):
-        try:
-            html = self._urlopen_html(url)
-            parser = AnchorLinkExtractor(url, pattern)
-            parser.feed(html)
-            if not parser.links:
-                raise AnsibleFilterError("Error: No matching version links found.")
-            last = sorted(parser.links)[-1]
-            version = parser.regex.search(last)
-            if version is None:
-                raise AnsibleFilterError(f"Error: Version pattern did not match '{last}'.")
-            return {k: v for k, v in version.groupdict().items() if v is not None}
-        except AnsibleFilterError:
-            raise
-        except Exception as e:
-            raise AnsibleFilterError(f"Error: {e}")
+        # Ansible retries on set_fact do not cover filter-time urlopen failures.
+        last_error = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(url, timeout=60) as response:
+                    content_type = response.headers.get("Content-Type", "")
+                    if "text/html" not in content_type:
+                        raise AnsibleFilterError("Error: URL does not contain HTML content.")
+                    html = response.read().decode("utf-8", errors="ignore")
+                    parser = AnchorLinkExtractor(url, pattern)
+                    parser.feed(html)
+                    last = sorted(parser.links)[-1]
+                    version = parser.regex.search(last)
+                    return {k: v for k, v in version.groupdict().items() if v is not None}
+            except AnsibleFilterError:
+                raise
+            except Exception as e:
+                last_error = e
+                if attempt < 2:
+                    time.sleep(5)
+        raise AnsibleFilterError(f"Error: {last_error}")
 
     def semantic_version(self, text, major=None, minor=None, patch=None, build=None):
         ver = SemanticVersion(text)
