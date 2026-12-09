@@ -7,9 +7,7 @@ cloud images of various GNU/Linux distributions with no modifications at
 all (or, at least, the minimum possible).
 
 Boxes are published as **GitHub Release** assets. Point Vagrant at the per-box
-catalog JSON on **GitHub Pages** (see usage below):
-
-Legacy HCP Vagrant Cloud hosting is deprecated.
+catalog JSON on **GitHub Pages** (see usage below).
 
 | distribution | vagrant box | EOS | EOL |
 | ------------ | ----------- | --- | --- |

@@ -1,8 +1,3 @@
 ---
 - name: Publish via GitHub Releases
-  when: publish_backend == 'github'
   ansible.builtin.include_tasks: github_upload.yaml
-
-- name: Publish via HCP Vagrant Cloud
-  when: publish_backend == 'hcp'
-  ansible.builtin.include_tasks: hcp_upload.yaml

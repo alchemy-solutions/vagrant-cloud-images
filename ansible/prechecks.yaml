@@ -6,7 +6,7 @@
   changed_when: false
   failed_when: false
   register: command_check
-  loop: "{{ ['qemu-img', 'unxz', guestfs] + (['gh'] if publish_backend == 'github' and upload|bool else []) + (['hcp'] if publish_backend == 'hcp' and upload|bool else []) }}"
+  loop: "{{ ['qemu-img', 'unxz', guestfs] + (['gh'] if upload|bool else []) }}"
 
 - ansible.builtin.assert:
     that:
@@ -18,9 +18,7 @@
     loop_var: cmd
 
 - name: Require GITHUB_TOKEN when publishing to GitHub Releases
-  when:
-  - publish_backend == 'github'
-  - upload|bool
+  when: upload|bool
   ansible.builtin.assert:
     that:
     - (lookup('env', 'GITHUB_TOKEN') | length > 0) or (lookup('env', 'GH_TOKEN') | length > 0)

@@ -23,4 +23,4 @@ jobs:
         GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
         GITHUB_REPOSITORY_NAME: ${{ github.event.repository.name }}
       run: |
-        ansible-playbook -e dryrun=true -e guestfs=guestfish -e publish_backend=github ansible/site.yaml -vvv
+        ansible-playbook -e dryrun=true -e guestfs=guestfish ansible/site.yaml -vvv
