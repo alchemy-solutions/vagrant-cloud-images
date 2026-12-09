@@ -1,74 +1,106 @@
 ---
-- name: Create template vars
-  copy:
-    content: |
-      ---
-      cloud_image_base_url: "{{ release.cloud_image_base_url|default(distro.cloud_image_base_url) }}"
-      cloud_image_file_name: "{{ release.cloud_image_file_name|default(distro.cloud_image_file_name) }}"
-      cloud_image_url: "{{ release.cloud_image_url|default(distro.cloud_image_url) }}"
-      cloud_image_checksum_type: "{{ release.cloud_image_checksum_type|default(distro.cloud_image_checksum_type|default(None)) }}"
-      cloud_image_checksum_url: "{{ release.cloud_image_checksum_url|default(distro.cloud_image_checksum_url|default(None)) }}"
-      cloud_image_version_filter: "{{ (release.cloud_image_version_filter|default(distro.cloud_image_version_filter)) }}"
-      cloud_image_version_pattern: "{{ (release.cloud_image_version_pattern|default(distro.cloud_image_version_pattern)) }}"
-    dest: "{{ build_path }}/distro.yaml"
-  changed_when: false
+- name: Attempt {{ provider }} build for {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}
+  block:
+  - name: Create template vars
+    copy:
+      content: |
+        ---
+        cloud_image_base_url: "{{ release.cloud_image_base_url|default(distro.cloud_image_base_url) }}"
+        cloud_image_file_name: "{{ release.cloud_image_file_name|default(distro.cloud_image_file_name) }}"
+        cloud_image_url: "{{ release.cloud_image_url|default(distro.cloud_image_url) }}"
+        cloud_image_checksum_type: "{{ release.cloud_image_checksum_type|default(distro.cloud_image_checksum_type|default(None)) }}"
+        cloud_image_checksum_url: "{{ release.cloud_image_checksum_url|default(distro.cloud_image_checksum_url|default(None)) }}"
+        cloud_image_version_filter: "{{ (release.cloud_image_version_filter|default(distro.cloud_image_version_filter)) }}"
+        cloud_image_version_pattern: "{{ (release.cloud_image_version_pattern|default(distro.cloud_image_version_pattern)) }}"
+      dest: "{{ build_path }}/distro.yaml"
+    changed_when: false
 
-- name: Load templated vars
-  include_vars: "{{ build_path }}/distro.yaml"
+  - name: Load templated vars
+    include_vars: "{{ build_path }}/distro.yaml"
 
-- name: Get latest version
-  set_fact:
-    cloud_last_version: "{{ cloud_image_base_url|get_latest_version(cloud_image_version_filter) }}"
-  retries: 3
-  delay: 5
+  - name: Get latest version
+    set_fact:
+      cloud_last_version: "{{ cloud_image_base_url|get_latest_version(cloud_image_version_filter) }}"
 
-- name: Get version values
-  set_fact:
-    cloud_image_version: "{{ cloud_last_version.version|default(None) if cloud_last_version.version is defined else None}}"
-    cloud_image_major: "{{ cloud_last_version.major|default(None) if cloud_last_version.major is defined else None}}"
-    cloud_image_minor: "{{ cloud_last_version.minor|default(None) if cloud_last_version.minor is defined else None}}"
-    cloud_image_patch: "{{ cloud_last_version.patch|default(None) if cloud_last_version.patch is defined else None}}"
-    cloud_image_build: "{{ cloud_last_version.build|default(None) if cloud_last_version.build is defined else None}}"
-    cloud_image_kernel: "{{ cloud_last_version.kernel|default(None) if cloud_last_version.kernel is defined else None}}"
+  - name: Get version values
+    set_fact:
+      cloud_image_version: "{{ cloud_last_version.version|default(None) if cloud_last_version.version is defined else None}}"
+      cloud_image_major: "{{ cloud_last_version.major|default(None) if cloud_last_version.major is defined else None}}"
+      cloud_image_minor: "{{ cloud_last_version.minor|default(None) if cloud_last_version.minor is defined else None}}"
+      cloud_image_patch: "{{ cloud_last_version.patch|default(None) if cloud_last_version.patch is defined else None}}"
+      cloud_image_build: "{{ cloud_last_version.build|default(None) if cloud_last_version.build is defined else None}}"
+      cloud_image_kernel: "{{ cloud_last_version.kernel|default(None) if cloud_last_version.kernel is defined else None}}"
 
-- name: Set Vagrant Box version
-  set_fact:
-    vagrant_box_version: "{{ cloud_image_version_pattern|semantic_version(major_version, minor_version, patch_version, build_version) }}"
+  - name: Set Vagrant Box version
+    set_fact:
+      vagrant_box_version: "{{ cloud_image_version_pattern|semantic_version(major_version, minor_version, patch_version, build_version) }}"
 
-- name: Refresh VAGRANT_CLOUD_TOKEN
-  when: publish_backend == 'hcp'
-  include_tasks: hcp.yaml
+  - name: Refresh VAGRANT_CLOUD_TOKEN
+    when: publish_backend == 'hcp'
+    include_tasks: hcp.yaml
 
-- name: Create Vagrant Box Registry version {{ vagrant_box_version }}
-  when:
-  - create|bool
-  - publish_backend == 'hcp'
-  uri:
-    url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/versions"
-    method: POST
-    body_format: json
-    status_code: [200, 409]
-    headers:
-      Content-Type: application/json
-      Authorization: "Bearer {{ vagrant_cloud_token }}"
-    body:
-      name: "{{ vagrant_box_version }}"
-  register: hcp_create_version
-  changed_when: hcp_create_version.status == 200
+  - name: Create Vagrant Box Registry version {{ vagrant_box_version }}
+    when:
+    - create|bool
+    - publish_backend == 'hcp'
+    uri:
+      url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/versions"
+      method: POST
+      body_format: json
+      status_code: [200, 409]
+      headers:
+        Content-Type: application/json
+        Authorization: "Bearer {{ vagrant_cloud_token }}"
+      body:
+        name: "{{ vagrant_box_version }}"
+    register: hcp_create_version
+    changed_when: hcp_create_version.status == 200
 
-- include_role:
-    name: "{{ provider }}"
+  - include_role:
+      name: "{{ provider }}"
 
-- name: Release Vagrant Box version {{ vagrant_box_version }}
-  when:
-  - create|bool
-  - publish_backend == 'hcp'
-  uri:
-    url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/version/{{ vagrant_box_version }}/release"
-    method: PUT
-    status_code: [200, 400]
-    headers:
-      Content-Type: application/json
-      Authorization: "Bearer {{ vagrant_cloud_token }}"
-  register: hcp_release_version
-  changed_when: hcp_release_version.status == 200
+  - name: Release Vagrant Box version {{ vagrant_box_version }}
+    when:
+    - create|bool
+    - publish_backend == 'hcp'
+    uri:
+      url: "{{ vagrant_cloud_url }}/registry/{{ vagrant_cloud_user }}/box/{{ vagrant_box_name }}/version/{{ vagrant_box_version }}/release"
+      method: PUT
+      status_code: [200, 400]
+      headers:
+        Content-Type: application/json
+        Authorization: "Bearer {{ vagrant_cloud_token }}"
+    register: hcp_release_version
+    changed_when: hcp_release_version.status == 200
+
+  rescue:
+  - name: Skip failed {{ provider }} build
+    debug:
+      msg: >-
+        Skipping {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}-{{ provider }}
+        after failure in '{{ ansible_failed_task.name | default('unknown') }}':
+        {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}
+
+  - name: Notify failed {{ provider }} build
+    when:
+    - mail_username is defined
+    - mail_password is defined
+    - mail_from is defined
+    - mail_to is defined
+    - smtp_server is defined
+    - smtp_port is defined
+    community.general.mail:
+      host: "{{ smtp_server }}"
+      port: "{{ smtp_port|int }}"
+      username: "{{ mail_username }}"
+      password: "{{ mail_password }}"
+      from: "{{ mail_from }}"
+      to: "{{ mail_to }}"
+      subject: "Skipped build {{ distro.code }}-{{ release.code|default(release.version) }}-{{ arch.name }}-{{ provider }}"
+      body: |
+        Distro: {{ distro.name }}
+        Release: {{ release.name | default(release.version) }}
+        Arch: {{ arch.name }}
+        Provider: {{ provider }}
+        Failed task: {{ ansible_failed_task.name | default('unknown') }}
+        Error: {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}

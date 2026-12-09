@@ -7,6 +7,13 @@
       loop_var: release
 
   rescue:
+  - name: Skip failed distro {{ distro.name }}
+    debug:
+      msg: >-
+        Skipping remaining work for {{ distro.name }} after failure in
+        '{{ ansible_failed_task.name | default('unknown') }}':
+        {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}
+
   - name: Failed build {{ distro.name }}
     when:
     - mail_username is defined
@@ -23,12 +30,13 @@
       from: "{{ mail_from }}"
       to: "{{ mail_to }}"
       subject: "Failed build {{ distro.name }}"
+      # Avoid to_yaml(ansible_failed_*), which re-templates nested Jinja
+      # (e.g. cloud_image_base_url with {{ release.name }}) and can raise
+      # "'release' is undefined" — turning a recoverable failure hard.
       body: |
-        Failed task:
-        {{ ansible_failed_task|to_yaml(indent=4) }}
-
-        Task error:
-        {{ ansible_failed_result|to_yaml(indent=4) }}
+        Distro: {{ distro.name }}
+        Failed task: {{ ansible_failed_task.name | default('unknown') }}
+        Error: {{ ansible_failed_result.msg | default(ansible_failed_result | string) }}
 
   always:
   - name: Remove build directory
