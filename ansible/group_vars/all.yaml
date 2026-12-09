@@ -32,10 +32,7 @@ providers:
 - qemu
 - libvirt
 
-# Publish backend: github (Release assets) or hcp (legacy Vagrant Cloud)
-publish_backend: github
-
-# GitHub Releases (default publish path)
+# GitHub Releases + boxes/*.json catalogs (only publish path)
 github_owner: "{{ lookup('env', 'GITHUB_REPOSITORY_OWNER', default='alchemy-solutions') }}"
 github_repo: "{{ lookup('env', 'GITHUB_REPOSITORY_NAME', default='vagrant-cloud-images') }}"
 github_repository: "{{ lookup('env', 'GITHUB_REPOSITORY', default=github_owner + '/' + github_repo) }}"
@@ -51,21 +48,12 @@ box_metadata_path: "{{ box_metadata_dir }}/{{ vagrant_box_name }}.json"
 # Deployed by .github/workflows/pages.yml (enable Pages → GitHub Actions once).
 box_metadata_base_url: "https://{{ github_owner }}.github.io/{{ github_repo }}"
 box_metadata_url: "{{ box_metadata_base_url }}/boxes/{{ vagrant_box_name }}.json"
-box_catalog_name: "{{ vagrant_cloud_user }}/{{ vagrant_box_name }}"
+# Logical Vagrant box namespace in catalogs (not a registry host)
+box_namespace: cloud-image
+box_catalog_name: "{{ box_namespace }}/{{ vagrant_box_name }}"
 
-# Legacy HCP Vagrant Cloud (publish_backend=hcp)
-hcp_base_endpoint: 'https://api.cloud.hashicorp.com'
-vagrant_cloud_api: "vagrant/2022-09-30"
-vagrant_cloud_url: "{{ hcp_base_endpoint }}/{{ vagrant_cloud_api }}"
-vagrant_cloud_user: "{{ lookup('env', 'VAGRANT_CLOUD_USER', default='cloud-image') }}"
-vagrant_cloud_token: "{{ lookup('env', 'VAGRANT_CLOUD_TOKEN', default=Undefined) }}"
 vagrant_ssh_default_key_pub: "{{ lookup('url', 'https://raw.githubusercontent.com/hashicorp/vagrant/refs/heads/master/keys/vagrant.pub') }}"
 vagrant_ssh_key_pub: "{{ lookup('env', 'VAGRANT_SSH_KEY_PUB', default=vagrant_ssh_default_key_pub) }}"
-
-# Cleanup (HCP retention; unused for github backend until rewritten)
-hcp_min_version_retention: 5
-hcp_max_version_retention: 10
-hcp_max_version_days: 183 # 6 months
 
 # Mail alert
 mail_password: "{{ lookup('env', 'MAIL_PASSWORD', default=Undefined) }}"

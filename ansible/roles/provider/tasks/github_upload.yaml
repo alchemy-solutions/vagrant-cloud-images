@@ -150,7 +150,6 @@
       Cloud version: {{ cloud_image_version_pattern }}
       Vagrant Box file: {{ vagrant_box_file }}
       Vagrant Box version: {{ vagrant_box_version }}
-      Publish backend: {{ publish_backend }}
       GitHub Release: {{ github_release_tag }}
       Asset URL: {{ github_asset_url }}
       Catalog URL: {{ box_metadata_url }}

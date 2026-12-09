@@ -43,7 +43,7 @@ jobs:
         SMTP_SERVER: ${{ vars.SMTP_SERVER }}
         SMTP_PORT: ${{ vars.SMTP_PORT }}
       run: |
-        ansible-playbook -e verbose=true -e guestfs=guestfish -e publish_backend=github ansible/site.yaml
+        ansible-playbook -e verbose=true -e guestfs=guestfish ansible/site.yaml
     - name: Commit box catalog metadata
       run: |
         git config --global user.name 'Ettore Simone'
