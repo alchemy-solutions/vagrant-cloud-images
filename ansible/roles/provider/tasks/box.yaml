@@ -52,7 +52,10 @@
   
 - name: Record disk size
   set_fact:
+    # Effective size after optional resize (bytes); same value VirtualBox OVF uses.
     disk_size: "{{ [cloud_image_size|int, vagrant_disk_size|human_to_bytes]|max }}"
+    # GiB for metadata.json virtual_size (ceil, matches vagrant-libvirt packaging).
+    disk_size_gb: "{{ (([cloud_image_size|int, vagrant_disk_size|human_to_bytes]|max) / (1024 * 1024 * 1024)) | round(0, 'ceil') | int }}"
 
 - name: Convert disk image to {{ vagrant_disk_format }}
   when: distro.disk_format != vagrant_disk_format
