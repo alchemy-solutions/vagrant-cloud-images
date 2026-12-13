@@ -37,6 +37,27 @@ Use `-e` to set a variable:
 - Asset: `{box}-{version}-{arch}-{provider}.box`
 - Catalog: `boxes/{box}.json` published on GitHub Pages for `box_url` (`application/json`; not `raw.githubusercontent.com`)
 
+## GitHub Actions
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| **Build and Deploy** | Daily `15 23 * * *` (23:15 UTC) + `workflow_dispatch` | Build boxes, publish GitHub Releases, commit `boxes/*.json` |
+| **Check new distro versions** | Daily `15 6 * * *` (06:15 UTC) + `workflow_dispatch` | Compare upstream cloud-image indexes to `distros.yaml`; email if a new major/minor is not in inventory |
+| **Testing** | `workflow_dispatch` | Dry-run build (`dryrun=true`), no uploads |
+| **Deploy box catalogs to GitHub Pages** | Push to `main` under `boxes/**` + `workflow_dispatch` | Serve catalogs as `application/json` |
+
+### New distro version alerts
+
+The daily check does **not** add releases to inventory. It lists each distro’s `cloud_image_base_url` (the same HTML sources `get_latest_version` uses) and compares the latest **major/minor as modeled in `distros.yaml`** — for example Oracle 11, Debian 14, Alpine 3.25, Fedora 45 — against ansible inventory. Email is sent only when something new is found, using the same `MAIL_*` / `SMTP_*` vars and `MAIL_PASSWORD` secret as build-failure mail.
+
+Manual run: **Actions → Check new distro versions → Run workflow**. Optional `dry_run` prints findings without sending mail.
+
+Local:
+
+```bash
+python3 scripts/check_new_distros.py --dry-run
+```
+
 ## Troubleshooting
 - `guestfish: command not found` – install the required packages (`libguestfs-tools`).
 - `GITHUB_TOKEN` not set – export a token or run `gh auth login`.

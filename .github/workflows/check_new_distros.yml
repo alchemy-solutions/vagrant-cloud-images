@@ -1,0 +1,49 @@
+name: Check new distro versions
+
+# Daily at 06:15 UTC (07:15 Europe/Rome in winter).
+# Avoids Build and Deploy `15 23 * * *`, weekly prune `15 11 * * 0`,
+# and close-inactive-issues `15 1 * * *`.
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print findings without sending email
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Unit tests
+      run: python3 -m unittest discover -s scripts -p 'test_check_new_distros.py' -v
+    - name: Check upstream distro versions
+      env:
+        MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+        MAIL_USERNAME: ${{ vars.MAIL_USERNAME }}
+        MAIL_FROM: ${{ vars.MAIL_FROM }}
+        MAIL_TO: ${{ vars.MAIL_TO }}
+        SMTP_SERVER: ${{ vars.SMTP_SERVER }}
+        SMTP_PORT: ${{ vars.SMTP_PORT }}
+      run: |
+        args=(
+          python3 scripts/check_new_distros.py
+          --distros distros.yaml
+        )
+        if [ "${DRY_RUN}" = "true" ]; then
+          args+=(--dry-run)
+        else
+          args+=(--mail)
+        fi
+        "${args[@]}"
