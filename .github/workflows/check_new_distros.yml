@@ -13,12 +13,6 @@ on:
         description: Print findings without sending email
         type: boolean
         default: false
-  # Same-repo branch pushes run this file with repo MAIL_* secrets before it
-  # exists on main (workflow_dispatch is default-branch only). Remove after
-  # the one-shot inbox test.
-  push:
-    branches:
-      - cursor/daily-distro-alerts-ca61
 
 jobs:
   check:
