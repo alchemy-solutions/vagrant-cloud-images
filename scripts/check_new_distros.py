@@ -742,12 +742,16 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
+    subject = format_subject(findings)
     try:
-        send_mail(format_subject(findings), report, config)
+        send_mail(subject, report, config)
     except (OSError, smtplib.SMTPException) as exc:
         print(f"Failed to send mail: {exc}", file=sys.stderr)
         return 1
-    print("Mail sent.")
+    print(
+        f"Mail sent. From: {config['MAIL_FROM']}  To: {config['MAIL_TO']}  "
+        f"Subject: {subject}"
+    )
     return 0
 
 
