@@ -23,6 +23,7 @@ from check_new_distros import (
     format_subject,
     inventory_latest,
     is_newer_than_inventory,
+    is_prerelease_label,
     listing_url_for,
     mail_config_from_env,
     parse_distros,
@@ -135,6 +136,15 @@ class ParseTests(unittest.TestCase):
             "https://cloud-images.ubuntu.com/releases/",
         )
 
+    def test_prerelease_labels(self) -> None:
+        self.assertTrue(is_prerelease_label("daily"))
+        self.assertTrue(is_prerelease_label("Fedora-Cloud-Base-Generic-45-Beta"))
+        self.assertTrue(is_prerelease_label("edge"))
+        self.assertTrue(is_prerelease_label("rawhide"))
+        self.assertFalse(is_prerelease_label("3.25"))
+        self.assertFalse(is_prerelease_label("forky"))
+        self.assertFalse(is_prerelease_label("45"))
+
     def test_version_key_and_newer(self) -> None:
         self.assertEqual(version_key("3.25"), (3, 25))
         self.assertEqual(version_key("v3.24"), (3, 24))
@@ -217,7 +227,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([f.version for f in found], ["3.25"])
         self.assertIn("v3.25/releases/cloud", found[0].source_url)
 
-    def test_debian_forky_14(self) -> None:
+    def test_debian_forky_daily_not_ga(self) -> None:
         debian = next(d for d in parse_distros(SAMPLE_YAML) if d.code == "debian")
         listing = listing_url_for(debian)
         self.pages[listing] = (
@@ -238,10 +248,21 @@ class CheckTests(unittest.TestCase):
             b'<html><a href="debian-14-generic-amd64-daily.qcow2">img</a></html>'
         )
         found = check_distro(debian, opener=self.opener)
+        self.assertEqual(found, [])
+
+    def test_debian_stable_new_major(self) -> None:
+        debian = next(d for d in parse_distros(SAMPLE_YAML) if d.code == "debian")
+        listing = listing_url_for(debian)
+        self.pages[listing] = b'<html><a href="trixie/">trixie</a><a href="forky/">forky</a></html>'
+        self.pages["https://cloud.debian.org/images/cloud/forky/"] = (
+            b'<html><a href="20270815-3000/">20270815-3000</a>'
+            b'<a href="debian-14-generic-amd64-20270815-3000.qcow2">img</a></html>'
+        )
+        found = check_distro(debian, opener=self.opener)
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0].version, "14")
         self.assertEqual(found[0].label, "forky")
-        self.assertEqual(found[0].display_version(), "14 (forky)")
+        self.assertNotIn("daily", found[0].source_url)
 
     def test_oracle_11(self) -> None:
         oracle = next(d for d in parse_distros(SAMPLE_YAML) if d.code == "oracle-linux")
@@ -260,8 +281,17 @@ class CheckTests(unittest.TestCase):
             b'<html><a href="26.04/">26.04</a><a href="25.10/">25.10</a>'
             b'<a href="26.10/">26.10</a><a href="24.04/">24.04</a></html>'
         )
+        self.pages["https://cloud-images.ubuntu.com/releases/26.10/release/"] = b"ok"
         found = check_distro(ubuntu, opener=self.opener)
         self.assertEqual([f.version for f in found], ["26.10"])
+
+    def test_ubuntu_without_release_pointer_skipped(self) -> None:
+        ubuntu = next(d for d in parse_distros(SAMPLE_YAML) if d.code == "ubuntu")
+        self.pages[listing_url_for(ubuntu)] = (
+            b'<html><a href="26.04/">26.04</a><a href="26.10/">26.10</a></html>'
+        )
+        found = check_distro(ubuntu, opener=self.opener)
+        self.assertEqual(found, [])
 
     def test_centos_11_stream(self) -> None:
         centos = next(d for d in parse_distros(SAMPLE_YAML) if d.code == "centos")

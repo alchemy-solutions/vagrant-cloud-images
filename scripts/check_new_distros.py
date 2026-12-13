@@ -4,6 +4,20 @@
 Compares the latest major/minor (as modeled in distros.yaml) advertised at each
 distro's cloud_image_base_url listing — the same HTML sources used by
 get_latest_version — against ansible inventory. Notify only; never edit inventory.
+
+Only GA / production-ready cloud images are mailed. In-development trees are
+skipped from listing signals (and well-known distro status):
+
+- Debian: skip sid (unstable) and testing/codename-only trees that have only
+  ``daily/`` images. A release is GA when the codename dir has dated
+  ``YYYYMMDD-N`` folders (the same pattern get_latest_version uses).
+- Fedora: list ``/releases/N`` only (not rawhide, ``/development/``, or
+  ``/releases/test`` betas). Skip names with alpha/beta/rc.
+- Alpine: skip ``edge``; versioned ``vX.Y`` branches are treated as released.
+- Ubuntu: skip unless ``/releases/YY.MM/release/`` exists (the released image
+  pointer). Daily/devel trees are not listed.
+- Generic: skip hrefs/labels matching alpha, beta, rc, rawhide, testing,
+  unstable, devel, daily, snapshot, pending, nightly, edge.
 """
 
 from __future__ import annotations
@@ -20,6 +34,7 @@ from email.message import EmailMessage
 from html.parser import HTMLParser
 from typing import Callable
 from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
@@ -36,6 +51,7 @@ YAML_UNSAFE = re.compile(r"^!unsafe\s+")
 DEBIAN_SKIP_NAMES = {
     "sid",
     "openstack",
+    "daily",
     # Older than inventory (buster/10); listing may 403 and they are not "new".
     "stretch",
     "jessie",
@@ -43,7 +59,15 @@ DEBIAN_SKIP_NAMES = {
     "squeeze",
 }
 DEBIAN_VERSION_RE = re.compile(r"debian-(\d+)-generic")
+DEBIAN_DATED_RELEASE_RE = re.compile(r"(?:\./)?(\d{8}-\d+)/?$")
 ORACLE_MAJOR_RE = re.compile(r"OL(?P<major>\d+)", re.IGNORECASE)
+# In-development / pre-release tokens in hrefs, filenames, and labels.
+PRERELEASE_RE = re.compile(
+    r"(?i)(?:^|[^a-z0-9])"
+    r"(?:alpha|beta|rc\d*|rawhide|testing|unstable|devel|daily|"
+    r"snapshot|pending|nightly|edge)"
+    r"(?:[^a-z0-9]|$)"
+)
 
 # Ubuntu YY.MM versions live under /releases/ of the cloud-images tree.
 LISTING_URL_OVERRIDES = {
@@ -234,6 +258,22 @@ def href_basename(href: str) -> str:
     return path.rsplit("/", 1)[-1]
 
 
+def is_prerelease_label(*parts: str) -> bool:
+    """True if any fragment looks like development / alpha / daily / etc."""
+    for part in parts:
+        if part and PRERELEASE_RE.search(part):
+            return True
+    return False
+
+
+def skip_in_development(distro_code: str, version: str, *labels: str) -> None:
+    shown = " ".join(p for p in (version,) + labels if p)
+    print(
+        f"skip: {distro_code} {shown} is not a released/GA cloud image",
+        file=sys.stderr,
+    )
+
+
 def fetch_bytes(
     url: str,
     opener: Callable[[str], bytes] | None = None,
@@ -347,12 +387,16 @@ def extract_ubuntu(hrefs: list[str]) -> list[tuple[str, str]]:
 def extract_oracle(hrefs: list[str], html: str) -> list[tuple[str, str]]:
     seen: dict[str, str] = {}
     for href in hrefs:
+        if is_prerelease_label(href):
+            continue
         match = ORACLE_MAJOR_RE.search(href)
         if match:
             major = match.group("major")
             seen.setdefault(major, href)
     if not seen:
         for match in ORACLE_MAJOR_RE.finditer(html):
+            if is_prerelease_label(match.group(0)):
+                continue
             seen.setdefault(match.group("major"), match.group(0))
     return [(major, href) for major, href in seen.items()]
 
@@ -380,6 +424,16 @@ def debian_version_from_html(html: str) -> str | None:
     return match.group(1) if match else None
 
 
+def debian_dated_dirs(hrefs: list[str]) -> list[str]:
+    """Official image sets: YYYYMMDD-N (get_latest_version), not daily/."""
+    found: list[str] = []
+    for href in hrefs:
+        match = DEBIAN_DATED_RELEASE_RE.search(href.split("?", 1)[0])
+        if match:
+            found.append(match.group(1) + "/")
+    return found
+
+
 def find_debian(
     distro: Distro,
     listing: str,
@@ -391,24 +445,31 @@ def find_debian(
     latest = inventory_latest(distro)
     base = listing if listing.endswith("/") else listing + "/"
     for name in debian_codenames(hrefs):
-        if name in tokens:
+        if name in tokens or is_prerelease_label(name):
             continue
         source = f"{base}{name}/"
-        version = None
         try:
             html = fetch_html(source, opener=opener)
-            version = debian_version_from_html(html)
         except Exception as exc:
             print(f"warning: debian {name}: {exc}", file=sys.stderr)
+            continue
+        dated = debian_dated_dirs(extract_hrefs(html))
+        if not dated:
+            skip_in_development(
+                distro.code,
+                name,
+                "(testing/unstable: no dated YYYYMMDD-N cloud images)",
+            )
+            continue
+        version = debian_version_from_html(html)
         if version is None:
-            daily = f"{source}daily/latest/"
+            nested_url = urljoin(source, dated[-1])
             try:
-                html = fetch_html(daily, opener=opener)
-                version = debian_version_from_html(html)
-                if version:
-                    source = daily
+                version = debian_version_from_html(
+                    fetch_html(nested_url, opener=opener)
+                )
             except Exception as exc:
-                print(f"warning: debian {name} daily: {exc}", file=sys.stderr)
+                print(f"warning: debian {name} {dated[-1]}: {exc}", file=sys.stderr)
         if version is None or not version.isdigit():
             continue
         if version in tokens or name in tokens:
@@ -468,6 +529,7 @@ def findings_from_pairs(
     distro: Distro,
     listing: str,
     pairs: list[tuple[str, str]],
+    opener: Callable[[str], bytes] | None = None,
 ) -> list[Finding]:
     tokens = inventory_tokens(distro)
     latest = inventory_latest(distro)
@@ -481,12 +543,28 @@ def findings_from_pairs(
             continue
         if not is_newer_than_inventory(version, distro):
             continue
+        if is_prerelease_label(version, href, href_basename(href)):
+            skip_in_development(distro.code, version, href_basename(href))
+            continue
+        source = candidate_source_url(listing, href, version, distro)
+        if distro.code == "ubuntu":
+            pointer = urljoin(
+                source if source.endswith("/") else source + "/",
+                "release/",
+            )
+            if not url_exists(pointer, opener=opener):
+                skip_in_development(
+                    distro.code,
+                    version,
+                    "(no /release/ cloud-image pointer)",
+                )
+                continue
         findings.append(
             Finding(
                 distro_name=distro.name,
                 distro_code=distro.code,
                 version=version,
-                source_url=candidate_source_url(listing, href, version, distro),
+                source_url=source,
                 inventory_latest=latest,
             )
         )
@@ -525,7 +603,7 @@ def check_distro(
         pairs = extract_majors(hrefs)
         if not pairs:
             pairs = extract_ubuntu(hrefs)
-    return findings_from_pairs(distro, listing, pairs)
+    return findings_from_pairs(distro, listing, pairs, opener=opener)
 
 
 def check_all(
