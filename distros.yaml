@@ -58,6 +58,17 @@ distros:
   cloud_image_version_pattern: !unsafe "{{ cloud_image_version }}-{{ cloud_image_build }}"
   disk_format: qcow2
   releases:
+  - name: "v3.25"
+    version: "3.25"
+    description: Alpine Linux v3.25
+    cloud_image_file_name: !unsafe "alpine-{{ cloud_image_version }}-{{ arch.type }}-cloudinit-{{ cloud_image_build }}.{{ distro.disk_format }}"
+    cloud_image_version_filter: !unsafe 'alpine-(?P<version>\\d+\\.\\d+\\.\\d+)-{{ arch.type }}-cloudinit-(?P<build>r\\d+)\\.{{ distro.disk_format }}$'
+    eos: Nov 2028
+    arch:
+    - name: amd64
+      type: x86_64
+    - name: arm64
+      type: aarch64
   - name: "v3.24"
     version: "3.24"
     description: Alpine Linux v3.24
@@ -319,6 +330,16 @@ distros:
   cloud_image_version_pattern: !unsafe "{{ cloud_image_version }}"
   disk_format: qcow2
   releases:
+  - name: "45"
+    code: "45"
+    version: "45"
+    description: Fedora 45
+    eol: Dec 2027
+    arch:
+    - name: amd64
+      type: x86_64
+    - name: arm64
+      type: aarch64
   - name: "44"
     code: "44"
     version: "44"
