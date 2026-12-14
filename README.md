@@ -14,6 +14,7 @@ catalog JSON on **GitHub Pages** (see usage below).
 | AlmaLinux 10 | [cloud-image/almalinux-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-10.json) | :green_circle: `May 2030` | :green_circle: `May 2035` |
 | AlmaLinux 9 | [cloud-image/almalinux-9](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-9.json) | :green_circle: `May 2027` | :green_circle: `May 2032` |
 | AlmaLinux 8 | [cloud-image/almalinux-8](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-8.json) | :red_circle: `May 2024` | :green_circle: `Mar 2029` |
+| Alpine Linux v3.25 | [cloud-image/alpine-3.25](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.25.json) | :green_circle: `Nov 2028` | :green_circle: `Nov 2028` |
 | Alpine Linux v3.24 | [cloud-image/alpine-3.24](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.24.json) | :green_circle: `Jun 2028` | :green_circle: `Jun 2028` |
 | Alpine Linux v3.23 | [cloud-image/alpine-3.23](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.23.json) | :green_circle: `Nov 2027` | :green_circle: `Nov 2027` |
 | Alpine Linux v3.22 | [cloud-image/alpine-3.22](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/alpine-3.22.json) | :green_circle: `May 2027` | :green_circle: `May 2027` |
@@ -32,6 +33,7 @@ catalog JSON on **GitHub Pages** (see usage below).
 | Debian 12 (Bookworm) | [cloud-image/debian-12](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-12.json) | :red_circle: `Jun 2026` | :green_circle: `Jun 2028` |
 | Debian 11 (Bullseye) | [cloud-image/debian-11](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-11.json) | :red_circle: `Aug 2024` | :red_circle: `Jun 2026` |
 | Debian 10 (Buster) | [cloud-image/debian-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-10.json) | :red_circle: `Aug 2022` | :red_circle: `Jun 2024` |
+| Fedora 45 | [cloud-image/fedora-45](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-45.json) | :green_circle: `Dec 2027` | :green_circle: `Dec 2027` |
 | Fedora 44 | [cloud-image/fedora-44](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-44.json) | :green_circle: `Jun 2027` | :green_circle: `Jun 2027` |
 | Fedora 43 | [cloud-image/fedora-43](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-43.json) | :green_circle: `Dec 2026` | :green_circle: `Dec 2026` |
 | Fedora 42 | [cloud-image/fedora-42](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-42.json) | :red_circle: `May 2026` | :red_circle: `May 2026` |
