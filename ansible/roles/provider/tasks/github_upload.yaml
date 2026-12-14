@@ -2,6 +2,8 @@
 - name: Check for already built {{ vagrant_box_file }}
   ansible.builtin.set_fact:
     vagrant_box_exists: "{{ lookup('first_found', files=[vagrant_box_path], errors='ignore') != None }}"
+    github_asset_already_present: false
+    box_checksum: null
 
 - name: List assets on GitHub Release {{ github_release_tag }}
   when: upload|bool
@@ -24,16 +26,19 @@
   changed_when: false
   failed_when: false
 
-- name: Check if GitHub Release asset is already present
+- name: Mark GitHub Release asset as already present
   when:
   - upload|bool
   - not overwrite|bool
   - github_release_assets.rc == 0
   - vagrant_box_file in (github_release_assets.stdout_lines | default([]))
-  ansible.builtin.meta: end_role
+  ansible.builtin.set_fact:
+    github_asset_already_present: true
 
 - name: Build {{ vagrant_box_file }}
-  when: not vagrant_box_exists
+  when:
+  - not vagrant_box_exists
+  - not github_asset_already_present|bool
   ansible.builtin.include_tasks: box.yaml
 
 - name: Read Vagrant Box stats
@@ -43,8 +48,46 @@
     checksum_algorithm: sha256
   register: vagrant_box
 
-- name: Skip when box was not built
-  when: not vagrant_box.stat.exists | default(false)
+- name: Use checksum from local Vagrant Box
+  when: vagrant_box.stat.exists | default(false)
+  ansible.builtin.set_fact:
+    box_checksum: "{{ vagrant_box.stat.checksum }}"
+
+- name: Resolve checksum from GitHub Release asset digest
+  when:
+  - upload|bool
+  - not box_checksum
+  - github_asset_already_present|bool
+  ansible.builtin.command:
+    argv:
+    - gh
+    - release
+    - view
+    - "{{ github_release_tag }}"
+    - --repo
+    - "{{ github_repository }}"
+    - --json
+    - assets
+    - --jq
+    - >-
+      .assets[] | select(.name == "{{ vagrant_box_file }}") | .digest
+  environment:
+    GH_TOKEN: "{{ github_token | default('', true) }}"
+    GITHUB_TOKEN: "{{ github_token | default('', true) }}"
+  register: github_asset_digest
+  changed_when: false
+
+- name: Use checksum from GitHub Release asset digest
+  when:
+  - github_asset_digest is defined
+  - github_asset_digest.rc is defined
+  - github_asset_digest.rc == 0
+  - (github_asset_digest.stdout | default('')) is match('^sha256:[0-9a-fA-F]{64}$')
+  ansible.builtin.set_fact:
+    box_checksum: "{{ github_asset_digest.stdout.split(':')[1] }}"
+
+- name: Skip when box checksum is unavailable
+  when: not box_checksum
   ansible.builtin.meta: end_role
 
 - name: Debug Vagrant Box stats
@@ -53,11 +96,15 @@
   when: verbose|bool
 
 - name: Ensure GitHub Release exists
-  when: upload|bool
+  when:
+  - upload|bool
+  - not github_asset_already_present|bool
   ansible.builtin.include_tasks: "{{ playbook_dir }}/github.yaml"
 
 - name: Upload Vagrant Box {{ vagrant_box_file }} to GitHub Release
-  when: upload|bool
+  when:
+  - upload|bool
+  - not github_asset_already_present|bool
   ansible.builtin.command:
     argv: "{{ ['gh', 'release', 'upload', github_release_tag, vagrant_box_path, '--repo', github_repository] + (['--clobber'] if overwrite|bool else []) }}"
   environment:
@@ -96,7 +143,7 @@
               'name': provider,
               'url': github_asset_url,
               'checksum_type': 'sha256',
-              'checksum': vagrant_box.stat.checksum,
+              'checksum': box_checksum,
               'architecture': arch.name
             }
           )
@@ -112,6 +159,7 @@
 - name: New Vagrant Box for {{ release.description }} uploaded
   when:
   - upload|bool
+  - not github_asset_already_present|bool
   - mail_username is defined
   - mail_password is defined
   - mail_from is defined
@@ -153,6 +201,7 @@
       GitHub Release: {{ github_release_tag }}
       Asset URL: {{ github_asset_url }}
       Catalog URL: {{ box_metadata_url }}
+      Catalog only (asset already on GitHub): {{ github_asset_already_present|bool }}
 
 - name: Cleanup built box archive
   when: not preserve|bool
