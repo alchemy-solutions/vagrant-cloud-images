@@ -13,6 +13,11 @@ on:
     paths:
       - 'boxes/**'
       - '.github/workflows/pages.yml'
+  # Build and Deploy pushes boxes/* with GITHUB_TOKEN, which does not trigger
+  # push workflows. Re-deploy Pages after a successful build instead.
+  workflow_run:
+    workflows: ["Build and Deploy"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +31,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
