@@ -43,6 +43,7 @@ Use `-e` to set a variable:
 |----------|---------|---------|
 | **Build and Deploy** | Daily `15 23 * * *` (23:15 UTC) + `workflow_dispatch` | Build boxes, publish GitHub Releases, commit `boxes/*.json` |
 | **Check new distro versions** | Daily `15 6 * * *` (06:15 UTC) + `workflow_dispatch` | Compare upstream GA cloud-image indexes to `distros.yaml`; email if a released major/minor is not in inventory |
+| **Prune GitHub Releases** | Weekly `15 11 * * 0` (Sunday 11:15 UTC, 12h after Build and Deploy) + `workflow_dispatch` | Keep at most 5 GitHub Releases per distro version |
 | **Testing** | `workflow_dispatch` | Dry-run build (`dryrun=true`), no uploads |
 | **Deploy box catalogs to GitHub Pages** | Push to `main` under `boxes/**` + `workflow_dispatch` | Serve catalogs as `application/json` |
 
@@ -64,6 +65,21 @@ Local:
 
 ```bash
 python3 scripts/check_new_distros.py --dry-run
+```
+
+### Release retention
+
+GitHub Release tags are `{box}-{version}` (the same `vagrant_box_name` used in catalogs, e.g. `almalinux-10`, `ubuntu-24.04`, `amazon-linux-2023`). **Distro version** for retention is that box name: at most **5** published Releases per box. Newest by GitHub `publishedAt` are kept; older extras are deleted (including the git tag). Drafts and unmatched tags are left alone.
+
+After deletions, `boxes/{box}.json` is updated so catalogs no longer list removed versions or asset URLs. GitHub Pages serves those catalogs from `main`. HCP / Vagrant Cloud is not used.
+
+Manual run: **Actions → Prune GitHub Releases → Run workflow**. Optional `dry_run` lists deletions without deleting or committing. Optional `keep` overrides the cap (default 5).
+
+Local dry-run:
+
+```bash
+export GITHUB_TOKEN=...   # or gh auth login
+python3 scripts/prune_github_releases.py --dry-run
 ```
 
 ## Troubleshooting

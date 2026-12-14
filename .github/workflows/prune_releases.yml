@@ -1,0 +1,60 @@
+name: Prune GitHub Releases
+
+# Weekly, 12 hours after Build and Deploy (`15 23 * * *` → 11:15 UTC).
+# Keep at most 5 GitHub Releases per distro version (box name).
+
+on:
+  schedule:
+    - cron: '15 11 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List deletions without deleting releases or updating catalogs
+        type: boolean
+        default: false
+      keep:
+        description: Maximum GitHub Releases to keep per distro version
+        type: number
+        default: 5
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      KEEP: ${{ inputs.keep || 5 }}
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Unit tests
+      run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+    - name: Prune GitHub Releases
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        args=(
+          python3 scripts/prune_github_releases.py
+          --repo "${GITHUB_REPOSITORY}"
+          --keep "${KEEP}"
+          --boxes-dir boxes
+          --distros distros.yaml
+        )
+        if [ "${DRY_RUN}" = "true" ]; then
+          args+=(--dry-run)
+        fi
+        "${args[@]}"
+    - name: Commit box catalog metadata
+      if: ${{ env.DRY_RUN != 'true' }}
+      run: |
+        git config --global user.name 'Ettore Simone'
+        git config --global user.email '1446844+signal-09@users.noreply.github.com'
+        if [[ -n "$(git status --porcelain boxes)" ]]; then
+          git add boxes
+          git commit -m "Prune Vagrant box catalog metadata"
+          git push
+        fi
