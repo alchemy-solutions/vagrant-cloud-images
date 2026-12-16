@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "97bfab923ff75d8423f902985c73123019c361a9034ba5f13e7e4c70570a9bca",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "c7026c62f4c6d91d0a02f52796371cfe2d8bba9ba4469271a033184d4eaed6b0",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "6185857d85c22a0f67d29e8d9ac342d3c2cf89cea48e8c43d89e8c8c801a0f6d",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "10ae571628130e897b8f9ce352e948ded7bb7fb0db0018f640d33f038828af1f",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "4be30773a52dcae0efd993c4074174f1602dea93614767db521a51a6740dae50",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "9ee90169a787e87aa976f4d1b82a1ee14b45aafb893aa689ad4d0a1e093e9d8c",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/alpine-3.25-3.25.1-r0/alpine-3.25-3.25.1-r0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "3.25.1-r0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "e8ee8ddc8a8bc565f47195e5556128922ca033d2ce015a9f9f746b1100de8cf0",
                     "checksum_type": "sha256",
                     "name": "libvirt",

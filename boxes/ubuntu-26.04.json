@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "2893724b589e8f5bf92d1699fd6f96b0ee029773767f5896e7e4e29d7b94e9b5",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "de5402569c2fbc6f933f11dd5e90d91747777bb04145c7ae03fc06907a42da85",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "bfb9511598cfe2bfd15fa9ef93a6a4650019b3cd41d0a2c6b5e88cf2da1df4f5",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "cdd8e360ce156165ecf555cb26312a41b99dd0fbfb9aa0728b4a441ccfea3438",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "9e02c1ebf0b3b4029281f02e6afa7c46c6ce047807e5133ba696878f66aa82c1",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "277363a614d9f8dbfdb95efdbc414353e56d8c7ea8b6ecf539c9f1f0a1b00fa1",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-26.04-20261212.0.0/ubuntu-26.04-20261212.0.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20261212.0.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "72b983682069d173833f5af92ba6bb535cd1d75e897f50bfe2dc20985b3830f5",
                     "checksum_type": "sha256",
                     "name": "libvirt",

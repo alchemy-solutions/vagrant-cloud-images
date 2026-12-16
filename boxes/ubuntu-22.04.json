@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "d3b3c6cdd946d548a6300e16ca2418259f94c4cd5547c708240871b941c488e8",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "fe4f787e6b47dc86cbbad35218fc156593cb38030ecd383e0c6cbde30136e2c0",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "c1c0f0a3a39a427e7c6cc37f87490ff12cee54b04fbc78c7f5041c3ecae128c7",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "dad7706608ebaa26837573a0189bd21fd9d5b360cf0edd24837c301cb6539d27",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "9d0b8d896dea0c18e46801227ed193bea4533dffc7b8a82c48c0946393345b77",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "7748d69e03a329edc5e6218d207f76bdbda63384f768b15fa13c4f71a2e70010",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-22.04-20261215.0.0/ubuntu-22.04-20261215.0.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20261215.0.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "03c9e2af509bfc0349169d96d6aafdf9a5f0a9b85b3a933c3c3ceec9a21e5381",
                     "checksum_type": "sha256",
                     "name": "libvirt",
