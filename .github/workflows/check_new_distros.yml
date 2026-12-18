@@ -16,6 +16,7 @@ on:
 
 jobs:
   check:
+    if: github.event_name != 'schedule' || github.repository_owner == 'alchemy-solutions'
     runs-on: ubuntu-latest
 
     permissions:
