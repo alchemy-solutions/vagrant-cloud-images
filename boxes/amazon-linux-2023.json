@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "d9e22329b2d16c39bb77aa178fa5d8d0aebae563861873549850a89694f55aae",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "baf635188a71890a27eb0f795ec172ba1b75f47b3320bb4d4fcec5b2206a3d50",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "dfdc3fa08bafc463bee8d70606a24910d00b56a986893063cbdd5065856811f0",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "3349e677899ae5872062d06ee4b88675c749a20a873eb40fb86bcc746dfc2ea8",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "15a0e1ba8058a0ab07c9167d8261a39a67be4662a67c961574213a3f3196c24d",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "d8db2a15f481803df982a45935f361d8c34ea97b9f127512ffc32161c51ceae4",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/amazon-linux-2023-12.20261217.0/amazon-linux-2023-12.20261217.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "12.20261217.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "6911ff85dd965292ce22370ddccb5b4d4f5f3c59327ff696c682765d9b25ac48",
                     "checksum_type": "sha256",
                     "name": "libvirt",
