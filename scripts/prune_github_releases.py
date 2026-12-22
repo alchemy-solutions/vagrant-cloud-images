@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
@@ -181,7 +182,7 @@ def release_tag_from_asset_url(url: str) -> str | None:
     return tag
 
 
-def prune_catalog(catalog: dict, deleted_tags: set[str]) -> dict:
+def prune_catalog(catalog: dict, deleted_tags: set[str], repo: str | None = None) -> dict:
     """Drop versions/providers that point at deleted GitHub Release tags."""
     result = json.loads(json.dumps(catalog))
     versions = result.get("versions")
@@ -203,7 +204,9 @@ def prune_catalog(catalog: dict, deleted_tags: set[str]) -> dict:
                 continue
             url = str(provider.get("url") or "")
             tag = release_tag_from_asset_url(url)
-            if tag and tag in deleted_tags:
+            parsed = urlparse(url)
+            owned = repo is None or (parsed.netloc.lower() == "github.com" and parsed.path.lower().startswith(f"/{repo.lower()}/releases/download/"))
+            if owned and tag and tag in deleted_tags:
                 continue
             kept_providers.append(provider)
 
@@ -211,7 +214,7 @@ def prune_catalog(catalog: dict, deleted_tags: set[str]) -> dict:
         box = None
         if isinstance(catalog_name, str) and catalog_name.startswith(CATALOG_NAMESPACE):
             box = catalog_name[len(CATALOG_NAMESPACE) :]
-        if box and version and f"{box}-{version}" in deleted_tags:
+        if repo is None and box and version and f"{box}-{version}" in deleted_tags:
             continue
         if not kept_providers and providers:
             continue
@@ -232,6 +235,7 @@ def update_catalog_files(
     boxes_dir: Path,
     deleted_tags: set[str],
     dry_run: bool,
+    repo: str | None = None,
 ) -> list[Path]:
     changed: list[Path] = []
     if not deleted_tags or not boxes_dir.is_dir():
@@ -244,7 +248,7 @@ def update_catalog_files(
             continue
         if not isinstance(catalog, dict):
             continue
-        updated = prune_catalog(catalog, deleted_tags)
+        updated = prune_catalog(catalog, deleted_tags, repo)
         if updated == catalog:
             continue
         changed.append(path)
@@ -252,7 +256,11 @@ def update_catalog_files(
         versions_after = [v.get("version") for v in updated.get("versions", [])]
         print(f"catalog {path}: versions {versions_before} -> {versions_after}")
         if not dry_run:
-            path.write_text(dump_catalog(updated), encoding="utf-8")
+            with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+                tmp = Path(directory) / path.name
+                tmp.write_text(dump_catalog(updated), encoding="utf-8")
+                tmp.chmod(path.stat().st_mode & 0o777)
+                tmp.replace(path)
     return changed
 
 
@@ -283,7 +291,10 @@ def list_github_releases(repo: str, token: str | None) -> list[dict]:
         text=True,
         env=gh_env(token),
     )
-    return json.loads(result.stdout or "[]")
+    releases = json.loads(result.stdout or "[]")
+    if not isinstance(releases, list) or len(releases) >= 10000:
+        raise RuntimeError("Release listing is incomplete; refusing to prune")
+    return releases
 
 
 def delete_github_release(repo: str, tag: str, token: str | None) -> None:
@@ -365,7 +376,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"),
         help="GitHub token (defaults to GH_TOKEN / GITHUB_TOKEN)",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.keep < 1:
+        parser.error("--keep must be at least 1")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -375,6 +389,16 @@ def main(argv: list[str] | None = None) -> int:
         print("No box names found in catalogs or distros.yaml", file=sys.stderr)
         return 1
 
+    # Validate inputs before making irreversible changes.
+    for path in args.boxes_dir.glob("*.json"):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(document, dict) or not isinstance(document.get("versions"), list):
+            raise ValueError(f"Invalid catalog: {path}")
+        for version in document["versions"]:
+            if (not isinstance(version, dict) or not isinstance(version.get("providers"), list)
+                    or any(not isinstance(item, dict) for item in version["providers"])):
+                raise ValueError(f"Invalid version or providers in {path}")
+
     releases = list_github_releases(args.repo, args.token)
     plan = plan_prune(releases, box_names, keep=args.keep)
     to_delete = print_plan(plan, keep=args.keep)
@@ -382,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.dry_run:
         print(f"Dry-run: would delete {len(to_delete)} release(s).")
-        update_catalog_files(args.boxes_dir, deleted_tags, dry_run=True)
+        update_catalog_files(args.boxes_dir, deleted_tags, dry_run=True, repo=args.repo)
         return 0
 
     failures = []
@@ -396,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Failed to delete {tag}: {exc}", file=sys.stderr)
 
     deleted_ok = deleted_tags - set(failures)
-    changed = update_catalog_files(args.boxes_dir, deleted_ok, dry_run=False)
+    changed = update_catalog_files(args.boxes_dir, deleted_ok, dry_run=False, repo=args.repo)
     if changed:
         print(f"Updated {len(changed)} catalog file(s).")
     elif deleted_ok:

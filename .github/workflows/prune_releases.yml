@@ -26,13 +26,17 @@ jobs:
 
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
-      KEEP: ${{ inputs.keep || 5 }}
+      KEEP: ${{ inputs.keep }}
 
     steps:
     - uses: actions/checkout@v6
+      with:
+        ref: ${{ github.ref }}
     - name: Unit tests
       run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
     - name: Prune GitHub Releases
+      id: prune
+      continue-on-error: true
       env:
         GH_TOKEN: ${{ github.token }}
         GITHUB_TOKEN: ${{ github.token }}
@@ -40,7 +44,7 @@ jobs:
         args=(
           python3 scripts/prune_github_releases.py
           --repo "${GITHUB_REPOSITORY}"
-          --keep "${KEEP}"
+          --keep "${KEEP:-5}"
           --boxes-dir boxes
           --distros distros.yaml
         )
@@ -49,7 +53,7 @@ jobs:
         fi
         "${args[@]}"
     - name: Commit box catalog metadata
-      if: ${{ env.DRY_RUN != 'true' }}
+      if: ${{ env.DRY_RUN != 'true' && (steps.prune.outcome == 'success' || steps.prune.outcome == 'failure') }}
       run: |
         git config --global user.name 'Ettore Simone'
         git config --global user.email '1446844+signal-09@users.noreply.github.com'
@@ -58,3 +62,6 @@ jobs:
           git commit -m "Prune Vagrant box catalog metadata"
           git push
         fi
+    - name: Report incomplete pruning
+      if: ${{ always() && steps.prune.outcome == 'failure' }}
+      run: exit 1
