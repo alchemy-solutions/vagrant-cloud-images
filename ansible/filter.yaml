@@ -2,7 +2,7 @@
 - name: Filter from distro name
   when: filter_distro is defined
   set_fact:
-    distros: "{{ distros|json_query(filter) }}"
+    distros: "{{ distros|community.general.json_query(filter) }}"
   vars:
     filter: "[?starts_with(name,'{{ filter_distro }}')||starts_with(code,'{{ filter_distro }}')]"
 
@@ -10,7 +10,9 @@
   when: filter_release is defined
   block:
   - set_fact:
-      new_distros: "{{ new_distros|default([]) + [distro|combine({'releases': distro.releases|json_query(filter)})] }}"
+      release_filtered_distros: []
+  - set_fact:
+      release_filtered_distros: "{{ release_filtered_distros|default([]) + [distro|combine({'releases': distro.releases|community.general.json_query(filter)})] }}"
     vars:
       filter: "[?name=='{{ filter_release }}'||code=='{{ filter_release }}']"
     loop: "{{ distros }}"
@@ -18,7 +20,7 @@
       loop_var: distro
 
   - set_fact:
-      distros: "{{ new_distros|json_query(filter) }}"
+      distros: "{{ release_filtered_distros|community.general.json_query(filter) }}"
     vars:
       filter: "[?releases]"
 
@@ -26,7 +28,9 @@
   when: filter_version is defined
   block:
   - set_fact:
-      new_distros: "{{ new_distros|default([]) + [distro|combine({'releases': distro.releases|json_query(filter)})] }}"
+      version_filtered_distros: []
+  - set_fact:
+      version_filtered_distros: "{{ version_filtered_distros|default([]) + [distro|combine({'releases': distro.releases|community.general.json_query(filter)})] }}"
     vars:
       filter: "[?version=='{{ filter_version }}']"
     loop: "{{ distros }}"
@@ -34,4 +38,27 @@
       loop_var: distro
 
   - set_fact:
-      distros: "{{ new_distros|json_query('[?releases]') }}"
+      distros: "{{ version_filtered_distros|community.general.json_query('[?releases]') }}"
+
+- name: Require a matching distro and release
+  ansible.builtin.assert:
+    that:
+    - distros | length > 0
+    fail_msg: No distributions or releases match the requested filters.
+
+- name: Validate provider filter
+  when: filter_provider is defined
+  ansible.builtin.assert:
+    that: filter_provider in providers
+    fail_msg: "Unknown provider {{ filter_provider }}"
+
+- name: Validate architecture filter
+  when: filter_arch is defined
+  ansible.builtin.assert:
+    that:
+    - filter_arch in selected_arch_names or filter_arch in selected_arch_types
+    fail_msg: "No selected release matches architecture {{ filter_arch }}"
+  vars:
+    selected_arches: "{{ distros | map(attribute='releases') | flatten | map(attribute='arch') | flatten }}"
+    selected_arch_names: "{{ selected_arches | map(attribute='name') | list }}"
+    selected_arch_types: "{{ selected_arches | map(attribute='type') | list }}"
