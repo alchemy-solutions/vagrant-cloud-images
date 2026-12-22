@@ -14,9 +14,10 @@ on:
       - 'boxes/**'
       - '.github/workflows/pages.yml'
   # Build and Deploy pushes boxes/* with GITHUB_TOKEN, which does not trigger
-  # push workflows. Re-deploy Pages after a successful build instead.
+  # push workflows. Re-deploy the committed catalog after a build or prune.
   workflow_run:
-    workflows: ["Build and Deploy"]
+    workflows: ["Build and Deploy", "Prune GitHub Releases"]
+    branches: [main]
     types: [completed]
   workflow_dispatch:
 
@@ -35,10 +36,12 @@ jobs:
   # deploy-pages lists artifacts as soon as it starts. In the same job as the
   # upload, that list is often still empty (actions/deploy-pages#451).
   build:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || (contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) && (github.event.workflow_run.event != 'schedule' || github.repository_owner == 'alchemy-solutions')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Assemble site
         run: |
           mkdir -p _site/boxes
