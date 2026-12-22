@@ -12,7 +12,7 @@
 - name: Create checksum string
   when: cloud_checksum is not skipped
   set_fact:
-    cloud_image_checksum: "{{ cloud_image_checksum_type }}:{{ cloud_checksum.content|get_checksum(cloud_image_file_name) }}"
+    cloud_image_checksum: "{{ cloud_image_checksum_type }}:{{ cloud_checksum.content|get_checksum(cloud_image_file_name, cloud_image_checksum_type) }}"
 
 - name: Download {{ cloud_image_url }}
   ansible.builtin.get_url:
