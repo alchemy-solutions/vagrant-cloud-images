@@ -14,6 +14,11 @@ except ImportError:
     AnsibleFilterError = Exception
 
 
+def version_numbers(value):
+    """Numeric components of the upstream version (not the full link)."""
+    return tuple(int(number) for number in re.findall(r'\d+', value))
+
+
 class SemanticVersion:
     version = []
     build = None
@@ -46,7 +51,7 @@ class AnchorLinkExtractor(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag.lower() == "a":
             for attr, value in attrs:
-                if attr.lower() == "href":
+                if attr.lower() == "href" and value:
                     if self.regex.search(value):
                         self.links.add(value)
 
@@ -101,7 +106,7 @@ class FilterModule(object):
             providers.append(dict(provider_entry))
 
         # Newest versions first; keep provider list stable-ish by name then arch
-        versions.sort(key=lambda v: str(v.get('version', '')), reverse=True)
+        versions.sort(key=lambda v: (version_numbers(str(v.get('version', ''))), str(v.get('version', ''))), reverse=True)
         for v in versions:
             v.get('providers', []).sort(
                 key=lambda p: (str(p.get('name', '')), str(p.get('architecture', '')))
@@ -177,8 +182,13 @@ class FilterModule(object):
                 html = response.read().decode("utf-8", errors="ignore")
                 parser = AnchorLinkExtractor(url, pattern)
                 parser.feed(html)
-                last = sorted(parser.links)[-1]
-                version = parser.regex.search(last)
+                if not parser.links:
+                    raise AnsibleFilterError("No matching upstream image versions")
+                matches = [parser.regex.search(link) for link in sorted(parser.links)]
+                def match_key(match):
+                    parts = [part for part in match.groups() if part is not None]
+                    return version_numbers(".".join(parts) if parts else match.group(0))
+                version = max(matches, key=match_key)
                 return {k: v for k, v in version.groupdict().items() if v is not None}
         except Exception as e:
             raise AnsibleFilterError(f"Error: {e}")
