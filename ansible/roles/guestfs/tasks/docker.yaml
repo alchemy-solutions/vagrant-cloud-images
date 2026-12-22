@@ -4,21 +4,27 @@
     path: "{{ docker_path }}"
     name: "guestfs:latest"
 
-- name: Create guestfs container
-  community.docker.docker_container:
-    name: guestfs
-    image: guestfs:latest
-    recreate: true
-    command: sleep infinity
-    volumes:
-    - "{{ build_path }}:/build:rw"
+- name: Choose a unique guestfs container for this conversion
+  ansible.builtin.set_fact:
+    guestfs_container: "vci-{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_lowercase', 'digits'], length=16) }}"
 
-- name: Inject Vagrant cloud-init configuration file
-  community.docker.docker_container_exec:
-    container: guestfs
-    command: guestfish -a /build/{{ vagrant_disk_file }} -i upload /build/99_vagrant.cfg /etc/cloud/cloud.cfg.d/99_vagrant.cfg
+- name: Run guestfs in a managed container
+  block:
+  - name: Create guestfs container
+    community.docker.docker_container:
+      name: "{{ guestfs_container }}"
+      image: guestfs:latest
+      recreate: true
+      command: sleep infinity
+      volumes:
+      - "{{ build_path }}:/build:rw"
 
-- name: Remove guestfs container
-  community.docker.docker_container:
-    name: guestfs
-    state: absent
+  - name: Inject Vagrant cloud-init configuration file
+    community.docker.docker_container_exec:
+      container: "{{ guestfs_container }}"
+      command: guestfish -a /build/{{ vagrant_disk_file }} -i upload /build/99_vagrant.cfg /etc/cloud/cloud.cfg.d/99_vagrant.cfg
+  always:
+  - name: Remove guestfs container
+    community.docker.docker_container:
+      name: "{{ guestfs_container }}"
+      state: absent
