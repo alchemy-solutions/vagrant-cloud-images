@@ -49,14 +49,16 @@
   register: vagrant_box
 
 - name: Use checksum from local Vagrant Box
-  when: vagrant_box.stat.exists | default(false)
+  when:
+  - vagrant_box.stat.exists | default(false)
+  - not github_asset_already_present|bool
   ansible.builtin.set_fact:
     box_checksum: "{{ vagrant_box.stat.checksum }}"
 
 - name: Resolve checksum from GitHub Release asset digest
   when:
   - upload|bool
-  - not box_checksum
+  - box_checksum is none
   - github_asset_already_present|bool
   ansible.builtin.command:
     argv:
@@ -86,9 +88,12 @@
   ansible.builtin.set_fact:
     box_checksum: "{{ github_asset_digest.stdout.split(':')[1] }}"
 
-- name: Skip when box checksum is unavailable
-  when: not box_checksum
-  ansible.builtin.meta: end_role
+- name: Require a checksum for the selected box
+  ansible.builtin.assert:
+    that:
+    - box_checksum is string
+    - box_checksum is match('^([0-9a-fA-F]{64})$')
+    fail_msg: "No SHA-256 checksum available for {{ vagrant_box_file }}"
 
 - name: Debug Vagrant Box stats
   ansible.builtin.debug:
@@ -122,12 +127,18 @@
     state: directory
     mode: "0755"
 
-- name: Load existing box catalog metadata
+- name: Check for an existing catalog
   when: upload|bool
+  ansible.builtin.stat:
+    path: "{{ box_metadata_path }}"
+    get_checksum: false
+  register: existing_catalog
+
+- name: Load existing box catalog metadata
+  when: upload|bool and existing_catalog.stat.exists
   ansible.builtin.slurp:
     src: "{{ box_metadata_path }}"
   register: box_catalog_slurp
-  failed_when: false
 
 - name: Merge provider into box catalog metadata
   when: upload|bool
