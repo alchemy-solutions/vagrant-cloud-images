@@ -5,13 +5,6 @@
         {
             "providers": [
                 {
-                    "architecture": "amd64",
-                    "checksum": "3b45e9678b503a2cab751723191ec4dad0a4f8bdd036f463a4e824e29e241d60",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-libvirt.box"
-                },
-                {
                     "architecture": "arm64",
                     "checksum": "c8904ac6c82e1b2dcd95217da7184af4a2581d8b4928237beb75ba1d7b335d94",
                     "checksum_type": "sha256",
@@ -20,10 +13,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "b72c3bb5bd3832972c332a799dba8ca5056de44a93a4651093ad4db73c2f108e",
+                    "checksum": "3b45e9678b503a2cab751723191ec4dad0a4f8bdd036f463a4e824e29e241d60",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -34,10 +27,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "2eb3d399d1075d4992a135819a2d659e126409eaf84685f6deb4d2e7f68e5bd6",
+                    "checksum": "b72c3bb5bd3832972c332a799dba8ca5056de44a93a4651093ad4db73c2f108e",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -45,6 +38,13 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "2eb3d399d1075d4992a135819a2d659e126409eaf84685f6deb4d2e7f68e5bd6",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/ubuntu-16.04-20211001.0.0/ubuntu-16.04-20211001.0.0-amd64-virtualbox.box"
                 }
             ],
             "version": "20211001.0.0"

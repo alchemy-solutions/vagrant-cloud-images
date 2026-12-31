@@ -5,13 +5,6 @@
         {
             "providers": [
                 {
-                    "architecture": "amd64",
-                    "checksum": "1208fb861902e6b7be7e84453f1b87a492428de386342f58e996c482b2bd48e9",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-libvirt.box"
-                },
-                {
                     "architecture": "arm64",
                     "checksum": "c5f9d28ca3b79dfb4262208c16ff61b709634a439e7b7b9bcc2eb2b4cd2eef0e",
                     "checksum_type": "sha256",
@@ -20,10 +13,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "caaa80ebbba9632720156517b2e2dfe507e8a02406c79ec9ac7338d146f33fe2",
+                    "checksum": "1208fb861902e6b7be7e84453f1b87a492428de386342f58e996c482b2bd48e9",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -34,10 +27,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "fd794e3c5fbdf22ee381cc24b20c32cdaee92c1c245570d16a24b7faea4334a6",
+                    "checksum": "caaa80ebbba9632720156517b2e2dfe507e8a02406c79ec9ac7338d146f33fe2",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -45,19 +38,19 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "fd794e3c5fbdf22ee381cc24b20c32cdaee92c1c245570d16a24b7faea4334a6",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261215.0.0/centos-9-stream-20261215.0.0-amd64-virtualbox.box"
                 }
             ],
             "version": "20261215.0.0"
         },
         {
             "providers": [
-                {
-                    "architecture": "amd64",
-                    "checksum": "1d67712dac6184132632d012aff221124b02ddd3bbc12456a8d8c017c56b94f0",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-libvirt.box"
-                },
                 {
                     "architecture": "arm64",
                     "checksum": "c8bcf4efdfd5231c1d56c3d3e6232ac36014ec24f6267052e59b2b1e40aff813",
@@ -67,10 +60,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "c5ec153ec11a9689632511a3893fcb7c70a1c67cad0f0cf834854e216d7b8eed",
+                    "checksum": "1d67712dac6184132632d012aff221124b02ddd3bbc12456a8d8c017c56b94f0",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -81,10 +74,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "c8395f1c921000e19ff03aa08680436db1710a54cacc650f17a596116760a394",
+                    "checksum": "c5ec153ec11a9689632511a3893fcb7c70a1c67cad0f0cf834854e216d7b8eed",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -92,19 +85,19 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "c8395f1c921000e19ff03aa08680436db1710a54cacc650f17a596116760a394",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261208.0.0/centos-9-stream-20261208.0.0-amd64-virtualbox.box"
                 }
             ],
             "version": "20261208.0.0"
         },
         {
             "providers": [
-                {
-                    "architecture": "amd64",
-                    "checksum": "e7377ce1a23f2f8ecd709ef49530d2d67dfa18137956df4fe4ab25f2705fbf19",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-libvirt.box"
-                },
                 {
                     "architecture": "arm64",
                     "checksum": "6d49a1a4d29aad6e111f5aea565617764873b8400b24d0b4f87e19d3a62d1bef",
@@ -114,10 +107,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "16485c23e87de23e645d7645294d091bd3dfd707126d697905740ecc75c72206",
+                    "checksum": "e7377ce1a23f2f8ecd709ef49530d2d67dfa18137956df4fe4ab25f2705fbf19",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -128,10 +121,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "8d37f79f49ebddae72b42089735a4d20442ddf6395beb0ada3d13c14c8e9bc5c",
+                    "checksum": "16485c23e87de23e645d7645294d091bd3dfd707126d697905740ecc75c72206",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -139,6 +132,13 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "8d37f79f49ebddae72b42089735a4d20442ddf6395beb0ada3d13c14c8e9bc5c",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/centos-9-stream-20261130.0.0/centos-9-stream-20261130.0.0-amd64-virtualbox.box"
                 }
             ],
             "version": "20261130.0.0"

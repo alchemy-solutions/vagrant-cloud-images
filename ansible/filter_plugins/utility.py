@@ -100,11 +100,17 @@ class FilterModule(object):
         else:
             providers.append(dict(provider_entry))
 
-        # Newest versions first; keep provider list stable-ish by name then arch
+        # Newest versions first; keep provider list stable-ish by name then arch.
+        # amd64 goes last per provider: Vagrant < 2.4 ignores architecture and
+        # uses the last entry for each provider name.
         versions.sort(key=lambda v: str(v.get('version', '')), reverse=True)
         for v in versions:
             v.get('providers', []).sort(
-                key=lambda p: (str(p.get('name', '')), str(p.get('architecture', '')))
+                key=lambda p: (
+                    str(p.get('name', '')),
+                    str(p.get('architecture', '')) == 'amd64',
+                    str(p.get('architecture', '')),
+                )
             )
         return result
 

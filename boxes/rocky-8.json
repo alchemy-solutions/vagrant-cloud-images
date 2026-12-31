@@ -5,13 +5,6 @@
         {
             "providers": [
                 {
-                    "architecture": "amd64",
-                    "checksum": "fcaccce823409ec98fbe9668befe2a512c3434df6198fe7a9b6c1df6ccb44be4",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-libvirt.box"
-                },
-                {
                     "architecture": "arm64",
                     "checksum": "58927026b976abdbc3d59348d752331ccbfa48c20a67c1f6c21eebc6a8553258",
                     "checksum_type": "sha256",
@@ -20,10 +13,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "95b4496f30c7d26ec67cdc626f7b140c76023d0ffd02d7f671604cc9d786ecac",
+                    "checksum": "fcaccce823409ec98fbe9668befe2a512c3434df6198fe7a9b6c1df6ccb44be4",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -34,10 +27,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "cfbbde07371f63b373ff170ffc0644c054f8a6928368d754f866d44cec283808",
+                    "checksum": "95b4496f30c7d26ec67cdc626f7b140c76023d0ffd02d7f671604cc9d786ecac",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -45,6 +38,13 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "cfbbde07371f63b373ff170ffc0644c054f8a6928368d754f866d44cec283808",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-8-8.10.20240528.0/rocky-8-8.10.20240528.0-amd64-virtualbox.box"
                 }
             ],
             "version": "8.10.20240528.0"

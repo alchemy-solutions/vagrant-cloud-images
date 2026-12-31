@@ -5,13 +5,6 @@
         {
             "providers": [
                 {
-                    "architecture": "amd64",
-                    "checksum": "1a4aa61228c095efea819508333aa3ce63082e56c45f593c6dd08e38a61c4b9f",
-                    "checksum_type": "sha256",
-                    "name": "libvirt",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-libvirt.box"
-                },
-                {
                     "architecture": "arm64",
                     "checksum": "ecaaf4efc396d932da18a5de6105de4e8d1043859393a3e073a8a2554b15d680",
                     "checksum_type": "sha256",
@@ -20,10 +13,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "60f125143f6928fdd52af7603cf160c2433653aed1efd549d011f27d465cddbb",
+                    "checksum": "1a4aa61228c095efea819508333aa3ce63082e56c45f593c6dd08e38a61c4b9f",
                     "checksum_type": "sha256",
-                    "name": "qemu",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-qemu.box"
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-libvirt.box"
                 },
                 {
                     "architecture": "arm64",
@@ -34,10 +27,10 @@
                 },
                 {
                     "architecture": "amd64",
-                    "checksum": "b7aa1d104a37b013aab2b4ea85b0dd63caf55179e482ecee7b0738d24cb624a9",
+                    "checksum": "60f125143f6928fdd52af7603cf160c2433653aed1efd549d011f27d465cddbb",
                     "checksum_type": "sha256",
-                    "name": "virtualbox",
-                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-virtualbox.box"
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-qemu.box"
                 },
                 {
                     "architecture": "arm64",
@@ -45,6 +38,13 @@
                     "checksum_type": "sha256",
                     "name": "virtualbox",
                     "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-arm64-virtualbox.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "b7aa1d104a37b013aab2b4ea85b0dd63caf55179e482ecee7b0738d24cb624a9",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/rocky-9-9.9.20261112.0/rocky-9-9.9.20261112.0-amd64-virtualbox.box"
                 }
             ],
             "version": "9.9.20261112.0"
