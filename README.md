@@ -35,7 +35,7 @@ catalog JSON on **GitHub Pages** (see usage below).
 | Debian 10 (Buster) | [cloud-image/debian-10](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-10.json) | :red_circle: `Aug 2022` | :red_circle: `Jun 2024` |
 | Fedora 45 | [cloud-image/fedora-45](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-45.json) | :green_circle: `Dec 2027` | :green_circle: `Dec 2027` |
 | Fedora 44 | [cloud-image/fedora-44](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-44.json) | :green_circle: `Jun 2027` | :green_circle: `Jun 2027` |
-| Fedora 43 | [cloud-image/fedora-43](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-43.json) | :green_circle: `Dec 2026` | :green_circle: `Dec 2026` |
+| Fedora 43 | [cloud-image/fedora-43](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-43.json) | :red_circle: `Dec 2026` | :red_circle: `Dec 2026` |
 | Fedora 42 | [cloud-image/fedora-42](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-42.json) | :red_circle: `May 2026` | :red_circle: `May 2026` |
 | Fedora 41 | [cloud-image/fedora-41](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-41.json) | :red_circle: `Nov 2025` | :red_circle: `Nov 2025` |
 | Fedora 40 | [cloud-image/fedora-40](https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-40.json) | :red_circle: `May 2025` | :red_circle: `May 2025` |
