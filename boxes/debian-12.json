@@ -6,6 +6,53 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "5358ce5f3a1d72208fe14bf6c0b535abdf9905e7848e214e14b9d6b4c64dfaf6",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "5c56ddd9a7a9c65e8a289b69faf698755a7c839a4106b4547ce093ae2ff03d48",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-arm64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "ecbb4cfc22397090107217a0ac442e1c7d303c4781b06145eeaa81e4485ec3f9",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "025f1b001cebe0dc0b485ac93fb79d9b0760836f9ba97f58c6e7ab6dc16cdd58",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-arm64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "935b8ef8c1d8b73f7312142546f4561f682b00b04d0ac48ab0cf987da02b1a45",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-amd64-virtualbox.box"
+                },
+                {
+                    "architecture": "arm64",
+                    "checksum": "80a2a4ab4347f4e3cbdd5643abe17b4403df8e253437ce37a27e06cf4b75778c",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/debian-12-20261231.2709.0/debian-12-20261231.2709.0-arm64-virtualbox.box"
+                }
+            ],
+            "version": "20261231.2709.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "29378c9ea8c718379137281fe48d284253594007e334c600d02b3796bf069ce8",
                     "checksum_type": "sha256",
                     "name": "libvirt",
