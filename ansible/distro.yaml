@@ -7,6 +7,9 @@
       loop_var: release
 
   rescue:
+  - name: Record distribution failure
+    ansible.builtin.set_fact:
+      build_failures: "{{ build_failures + [distro.code ~ ' : ' ~ (ansible_failed_task.name | default(distro.name, true))] }}"
   - name: Failed build {{ distro.name }}
     when:
     - mail_username is defined

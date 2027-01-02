@@ -31,6 +31,8 @@ jobs:
             git push
         fi
     - name: Build and publish images
+      id: build
+      continue-on-error: true
       env:
         GITHUB_TOKEN: ${{ github.token }}
         GITHUB_REPOSITORY: ${{ github.repository }}
@@ -45,6 +47,7 @@ jobs:
       run: |
         ansible-playbook -e verbose=true -e guestfs=guestfish ansible/site.yaml
     - name: Commit box catalog metadata
+      if: ${{ steps.build.outcome == 'success' || steps.build.outcome == 'failure' }}
       run: |
         git config --global user.name 'Ettore Simone'
         git config --global user.email '1446844+signal-09@users.noreply.github.com'
@@ -53,3 +56,6 @@ jobs:
           git commit -m "Update Vagrant box catalog metadata"
           git push
         fi
+    - name: Report incomplete builds
+      if: ${{ always() && steps.build.outcome == 'failure' }}
+      run: exit 1

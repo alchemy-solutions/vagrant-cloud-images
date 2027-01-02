@@ -23,16 +23,11 @@
     # "file already exists" false failures when checksums disagree.
     force: true
   register: download_image
-  failed_when: download_image.failed | default(false) and (download_image.status_code | default(0) not in [200, 304])
-  ignore_errors: true
+  until: download_image is succeeded
   vars:
     ansible_remote_tmp: "{{ build_path }}"
   retries: 3
   delay: 5
-
-- name: Skip failed download {{ cloud_image_url }}
-  when: download_image is failed
-  meta: end_role
 
 - name: "Uncompress {{ cloud_image_file }}"
   when: distro.disk_compress is defined

@@ -3,6 +3,10 @@
   connection: local
   gather_facts: true
   tasks:
+  - name: Initialize build failure list
+    ansible.builtin.set_fact:
+      build_failures: []
+
   - name: Prechecks
     ansible.builtin.include_tasks: prechecks.yaml
 
@@ -17,3 +21,9 @@
     loop: "{{ distros }}"
     loop_control:
       loop_var: distro
+
+  - name: Report build failures
+    ansible.builtin.assert:
+      that:
+      - build_failures | length == 0
+      fail_msg: "Incomplete builds: {{ build_failures | join('; ') }}"
