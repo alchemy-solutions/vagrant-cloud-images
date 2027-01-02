@@ -1,0 +1,26 @@
+---
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    providers: [qemu]
+    filter_release: stable
+    filter_version: "10"
+    filter_arch: amd64
+    distros:
+    - name: Example
+      code: example
+      releases:
+      - name: stable
+        version: "9"
+        arch: [{name: amd64, type: x86_64}]
+      - name: stable
+        version: "10"
+        arch: [{name: amd64, type: x86_64}]
+  tasks:
+  - ansible.builtin.include_tasks: ../filter.yaml
+  - ansible.builtin.assert:
+      that:
+      - distros | length == 1
+      - distros[0].releases | length == 1
+      - distros[0].releases[0].version == '10'
