@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import json
 import unittest
+import tempfile
+from unittest.mock import patch
+import subprocess
 from pathlib import Path
 
 import prune_github_releases as prune
@@ -220,6 +223,50 @@ class PlanPruneTests(unittest.TestCase):
 
 
 class CatalogPruneTests(unittest.TestCase):
+    def test_partial_deletion_persists_successful_catalog_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "example.json"
+            versions = [
+                {"version": str(i), "providers": [{"url": f"https://github.com/owner/repo/releases/download/example-{i}/image.box"}]}
+                for i in (1, 2, 3)
+            ]
+            path.write_text(json.dumps({"name": "cloud-image/example", "versions": versions}))
+            releases = [
+                {"tagName": f"example-{i}", "publishedAt": f"2026-01-0{i}T00:00:00Z"}
+                for i in (1, 2, 3)
+            ]
+            def delete(repo, tag, token):
+                if tag == "example-1":
+                    raise subprocess.CalledProcessError(1, ["gh"])
+            with patch.object(prune, "list_github_releases", return_value=releases), patch.object(prune, "delete_github_release", side_effect=delete):
+                result = prune.main(["--repo", "owner/repo", "--keep", "1", "--boxes-dir", str(root), "--distros", str(root / "missing.yaml")])
+            self.assertEqual(result, 1)
+            self.assertEqual([v["version"] for v in json.loads(path.read_text())["versions"]], ["1", "3"])
+
+    def test_unlisted_releases_do_not_authorize_catalog_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "example.json"
+            entry = {"url": "https://github.com/owner/repo/releases/download/example-1/box"}
+            catalog = {"name": "cloud-image/example", "versions": [{"version": "1", "providers": [entry]}]}
+            path.write_text(json.dumps(catalog))
+            with patch.object(prune, "list_github_releases", return_value=[]):
+                self.assertEqual(prune.main(["--boxes-dir", tmp, "--repo", "owner/repo", "--distros", str(path.parent / "none")]), 0)
+            self.assertEqual(json.loads(path.read_text()), catalog)
+
+    def test_bad_catalog_stops_before_pruning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "example.json").write_text("{")
+            with patch.object(prune, "list_github_releases") as listing:
+                with self.assertRaises(ValueError):
+                    prune.main(["--boxes-dir", tmp])
+                listing.assert_not_called()
+
+    def test_preserve_other_repository_asset(self):
+        provider = {"url": "https://github.com/other/repo/releases/download/example-1/box"}
+        catalog = {"name": "cloud-image/example", "versions": [{"version": "1", "providers": [provider]}]}
+        self.assertEqual(prune.prune_catalog(catalog, {"example-1"}, "owner/repo"), catalog)
+
     def test_removes_deleted_version_and_asset_urls(self):
         catalog = {
             "name": "cloud-image/almalinux-10",
