@@ -3,5 +3,5 @@
     name: provider
   vars:
     provider: virtualbox
-    box_uuid: "{{ ansible_date_time.iso8601_basic|to_uuid }}"
-    disk_uuid: "{{ ansible_date_time.iso8601_micro|to_uuid }}"
+    box_uuid: "{{ (vagrant_box_name ~ '/' ~ vagrant_box_version ~ '/' ~ arch.name ~ '/virtualbox/machine') | to_uuid }}"
+    disk_uuid: "{{ (vagrant_box_name ~ '/' ~ vagrant_box_version ~ '/' ~ arch.name ~ '/virtualbox/disk') | to_uuid }}"
