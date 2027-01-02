@@ -6,6 +6,32 @@
             "providers": [
                 {
                     "architecture": "amd64",
+                    "checksum": "9525d90104f4cb65c2f5c239f74d4c9be07f2b236361aa21251348f97852d83e",
+                    "checksum_type": "sha256",
+                    "name": "libvirt",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20270101.657423.0/arch-linux-20270101.657423.0-amd64-libvirt.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "1910c876cda313477b1345c5dd85a6f63562c240ab5c043bc20397459f5deca7",
+                    "checksum_type": "sha256",
+                    "name": "qemu",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20270101.657423.0/arch-linux-20270101.657423.0-amd64-qemu.box"
+                },
+                {
+                    "architecture": "amd64",
+                    "checksum": "0b05ce18b8a02a9cbe9b02bf71df0d251deec9f8fc92e9c5de703c19c3a5c631",
+                    "checksum_type": "sha256",
+                    "name": "virtualbox",
+                    "url": "https://github.com/alchemy-solutions/vagrant-cloud-images/releases/download/arch-linux-20270101.657423.0/arch-linux-20270101.657423.0-amd64-virtualbox.box"
+                }
+            ],
+            "version": "20270101.657423.0"
+        },
+        {
+            "providers": [
+                {
+                    "architecture": "amd64",
                     "checksum": "a560dfcde9f329c55f8adffcfe5494db21cce1c503cba61d8aea508f00cd2939",
                     "checksum_type": "sha256",
                     "name": "libvirt",
