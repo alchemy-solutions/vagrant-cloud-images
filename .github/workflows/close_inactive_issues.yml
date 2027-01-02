@@ -6,6 +6,7 @@ on:
 
 jobs:
   close-issues:
+    if: github.event_name != 'schedule' || github.repository_owner == 'alchemy-solutions'
     runs-on: ubuntu-latest
     permissions:
       issues: write
