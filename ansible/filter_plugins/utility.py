@@ -131,29 +131,40 @@ class FilterModule(object):
         return escaped_string
 
     def get_checksum(self, text, filename=None, algorithm=''):
-        # TODO: GPG check
-        algorithms = ['md5', 'sha1', 'sha256', 'sha512']
-        if algorithm and algorithm not in algorithms:
-            raise AnsibleFilterError(f"Checksum algorithm '{algorithm}' not supported")
-        lines = text.splitlines()
-        lines = [line for line in lines if not line.startswith('#')]
-        re_chk = [
-            re.compile(r'\w+\s+\(\S+\)\s+=\s+([0-9a-fA-F]+)'),  # BSD
-            re.compile(r'([0-9a-fA-F]+)\s+\S+'),  # GNU
-            re.compile(r'([0-9a-fA-F]+)')
-        ]
-        if len(lines) > 1 and filename:
-            lines = [
-                line for line in lines
-                if re.search(r'\b' + filename + r'\b', line)]
-        if len(lines) == 0:
-            raise AnsibleFilterError("No checksum found"+(f" for {filename}" if filename else ""))
-        #if len(lines) != 1:
-        #    raise AnsibleFilterError("Multiple checksums found")
-        for chk in re_chk:
-            if match := chk.fullmatch(lines[0]):
-                return match.group(1)
-        raise AnsibleFilterError("Uknown checksum format")
+        sizes = {'md5': 32, 'sha1': 40, 'sha256': 64, 'sha512': 128}
+        if algorithm and algorithm not in sizes:
+            raise AnsibleFilterError(f"Unsupported checksum algorithm: {algorithm}")
+        checksums = set()
+        unnamed = []
+        has_named_entry = False
+        for line in text.splitlines():
+            line = line.strip()
+            bsd = re.fullmatch(r'(\w+)\s+\((.+)\)\s+=\s+([0-9a-fA-F]+)', line)
+            gnu = re.fullmatch(r'([0-9a-fA-F]+)\s+\*?(.+)', line)
+            bare = re.fullmatch(r'[0-9a-fA-F]+', line)
+            if bsd or gnu:
+                has_named_entry = True
+            if bsd:
+                label, name, digest = bsd.groups()
+                if algorithm and label.lower() != algorithm:
+                    continue
+            elif gnu:
+                digest, name = gnu.groups()
+            elif bare:
+                unnamed.append(line.lower())
+                continue
+            else:
+                continue
+            if filename is None or name == filename or name == "./" + filename:
+                checksums.add(digest.lower())
+        if not has_named_entry and len(unnamed) == 1:
+            checksums.update(unnamed)
+        if len(checksums) != 1:
+            raise AnsibleFilterError("Expected exactly one matching checksum")
+        digest = checksums.pop()
+        if algorithm and len(digest) != sizes[algorithm]:
+            raise AnsibleFilterError("Unexpected checksum length")
+        return digest
 
     def get_links(self, url, pattern=''):
         try:
