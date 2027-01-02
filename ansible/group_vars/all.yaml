@@ -56,9 +56,9 @@ vagrant_ssh_default_key_pub: "{{ lookup('url', 'https://raw.githubusercontent.co
 vagrant_ssh_key_pub: "{{ lookup('env', 'VAGRANT_SSH_KEY_PUB', default=vagrant_ssh_default_key_pub) }}"
 
 # Mail alert
-mail_password: "{{ lookup('env', 'MAIL_PASSWORD', default=Undefined) }}"
-mail_username: "{{ lookup('env', 'MAIL_USERNAME', default=Undefined) }}"
-mail_from: "{{ lookup('env', 'MAIL_FROM', default=Undefined) }}"
-mail_to: "{{ lookup('env', 'MAIL_TO', default=Undefined) }}"
-smtp_server: "{{ lookup('env', 'SMTP_SERVER', default=Undefined) }}"
-smtp_port: "{{ lookup('env', 'SMTP_PORT', default=587) }}"
+mail_password: "{{ lookup('env', 'MAIL_PASSWORD') | default(Undefined, true) }}"
+mail_username: "{{ lookup('env', 'MAIL_USERNAME') | default(Undefined, true) }}"
+mail_from: "{{ lookup('env', 'MAIL_FROM') | default(Undefined, true) }}"
+mail_to: "{{ lookup('env', 'MAIL_TO') | default(Undefined, true) }}"
+smtp_server: "{{ lookup('env', 'SMTP_SERVER') | default(Undefined, true) }}"
+smtp_port: "{{ lookup('env', 'SMTP_PORT') | default(587, true) }}"
